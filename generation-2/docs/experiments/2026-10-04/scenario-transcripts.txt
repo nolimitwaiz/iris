@@ -1,0 +1,336 @@
+
+━━ careplan-swelling: Heart failure: weight up and swelling (the old system answered "green")
+
+ 👤 “my ankles are swollen and I gained 3 pounds since yesterday”
+   ┌ Today’s care-plan check  [attention]
+   │ ⚠ Plan says: contact your care team — weight up 2 lb or more in a day; new or worse swelling
+   │ “You told me your weight is up 3 lb since yesterday, plus your swelling. The common heart-failure plan you’re following says to contact your care team when there is weight up 2 lb or more in a day, or new or worse swelling. I’ve written the message with your numbers — it hasn’t been sent. If breathing gets hard or you have chest pain, call 911.”
+   │ • weight change since yesterday: 3 lb  (you said · just now)
+   │ • symptom: swelling  (you said · just now)
+   │ ▸ Message to your care team — ready — needs your OK to send
+   │ ≈ Your plan says to contact your care team 91% · The reading may be off — weigh again 9% · Within your plan — keep logging 0%
+   └
+   kernel: careplan:act contact (certified)   (12.4 ms, offline)
+
+ 👤 “did you send it?”
+   ┌ Where things stand
+   │ “No — that hasn’t happened yet. Nothing is booked or sent until someone confirms it. Here’s exactly where things stand.”
+   │ ▸ Message to your care team — ready — needs your OK to send
+   └
+   kernel: —   (2.2 ms, offline)
+
+ 👤 (taps “I sent it myself” on: Message to your care team)
+   ┌ Message to your care team
+   │ “Marked done — you confirmed it. I’ll watch for the reply.”
+   │ ▸ Message to your care team — done — you confirmed
+   │ ◷ your care team: reply to your message — due tomorrow
+   └
+   kernel: —   (0.2 ms, offline)
+
+ ⏱  2 day(s) later
+   ┌ Following up: Your care team  [attention]
+   │ “Your care team said they would reply to your message. That was due and I haven’t seen it happen. If they’ve done it, tell me; otherwise here is what to say.”
+   │ ◷ your care team: reply to your message — overdue — was due Sat, Oct 3
+   │ ▸ Call your care team — script ready — you make the call
+   └
+   ┌ Today’s care-plan check
+   │ ? Any new or worse swelling in your feet, ankles, legs or belly?
+   │   Asking first: the chance of choosing the wrong next step drops from 14% to 7%.
+   │ ≈ Within your plan — keep logging 70% · Your plan says to contact your care team 20% · The reading may be off — weigh again 10%
+   └
+   kernel: —   (1.5 ms, offline)
+
+━━ careplan-morning: Heart failure: morning check-in, Iris asks only what changes the answer
+
+ 👤 “I weigh 184 today”
+   ┌ Today’s care-plan check
+   │ ? Any new or worse swelling in your feet, ankles, legs or belly?
+   │   Asking first: the chance of choosing the wrong next step drops from 14% to 7%.
+   │ ≈ Within your plan — keep logging 70% · Your plan says to contact your care team 20% · The reading may be off — weigh again 10%
+   └
+   kernel: careplan:ask swelling   (1.6 ms, offline)
+
+ 👤 Any new or worse swelling in your feet, ankles, legs or belly?  →  false
+   ┌ Today’s care-plan check
+   │ ? Did you weigh yourself today? What did the scale say?
+   │   Asking first: the chance of choosing the wrong next step drops from 12% to 5%.
+   │ ≈ Within your plan — keep logging 79% · Your plan says to contact your care team 11% · The reading may be off — weigh again 10%
+   └
+   kernel: —   (0.3 ms, offline)
+
+ ⏱  1 day(s) later
+   ┌ Today’s care-plan check
+   │ ? Any new or worse swelling in your feet, ankles, legs or belly?
+   │   Asking first: the chance of choosing the wrong next step drops from 14% to 7%.
+   │ ≈ Within your plan — keep logging 70% · Your plan says to contact your care team 20% · The reading may be off — weigh again 10%
+   └
+   kernel: —   (0.4 ms, offline)
+
+ 👤 Any new or worse swelling in your feet, ankles, legs or belly?  →  false
+   ┌ Today’s care-plan check
+   │ ? Did you weigh yourself today? What did the scale say?
+   │   Asking first: the chance of choosing the wrong next step drops from 12% to 5%.
+   │ ≈ Within your plan — keep logging 79% · Your plan says to contact your care team 11% · The reading may be off — weigh again 10%
+   └
+   kernel: —   (0.2 ms, offline)
+
+ 👤 Did you weigh yourself today? What did the scale say?  →  186.6
+   ┌ Today’s care-plan check
+   │ ? Did you weigh at the usual time, on the same scale, in similar clothes?
+   │   Asking first: the chance of choosing the wrong next step drops from 9% to 2%.
+   │ ≈ Your plan says to contact your care team 53% · The reading may be off — weigh again 47% · Within your plan — keep logging 0%
+   └
+   kernel: —   (0.1 ms, offline)
+
+ 👤 Did you weigh at the usual time, on the same scale, in similar clothes?  →  true
+   ┌ Today’s care-plan check  [attention]
+   │ ⚠ Plan says: contact your care team — weight up 2 lb or more in a day
+   │ “Your weight went from 184 to 186.6 lb in a day. The common heart-failure plan you’re following says to contact your care team when there is weight up 2 lb or more in a day. I’ve written the message with your numbers — it hasn’t been sent. If breathing gets hard or you have chest pain, call 911.”
+   │ • weight: 184 lb  (you said · yesterday)
+   │ • weight: 186.6 lb  (you said · just now)
+   │ ▸ Message to your care team — ready — needs your OK to send
+   │ ≈ Your plan says to contact your care team 95% · The reading may be off — weigh again 5% · Within your plan — keep logging 0%
+   └
+   kernel: —   (0.3 ms, offline)
+
+━━ bill-eob: A hospital bill that doesn’t match the insurer’s EOB
+
+ 📄 (pastes a bill)
+   ┌ Bill from Mercy General Hospital
+   │ ? Was this emergency care, or care from a provider you didn’t choose at an in-network hospital?
+   │   Asking first: the chance of choosing the wrong next step drops from 21% to 10%.
+   │ ≈ The bill matches what you owe 61% · The bill has an error or doesn’t match your EOB 19% · You may be protected from this charge (No Surprises Act) 17%
+   └
+   kernel: —   (0.8 ms, offline)
+
+ 📄 (pastes a eob)
+   ┌ Bill from Mercy General Hospital
+   │ “The bill doesn’t match what your insurer says you owe. I’ve drafted a letter asking Mercy General Hospital for an itemized bill and a correction. It hasn’t been sent.”
+   │ • bill patient owes: 1720 USD  (your bill · just now)
+   │ • eob patient owes: 340 USD  (your EOB · just now)
+   │ • bill due: 2026-10-15T21:00:00.000Z  (your bill · just now)
+   │ ▸ Request for itemized bill and correction — ready — needs your OK to send
+   │ ⇆ You owe: 1720 vs 340  MISMATCH
+   │ ≈ The bill has an error or doesn’t match your EOB 52% · You may be protected from this charge (No Surprises Act) 34% · The bill matches what you owe 10%
+   └
+   kernel: —   (0.8 ms, offline)
+
+ ⌂  home
+   ┌ Home
+   │ ▸ Request for itemized bill and correction — ready — needs your OK to send
+   │ ≈ The bill has an error or doesn’t match your EOB 52% · You may be protected from this charge (No Surprises Act) 34% · The bill matches what you owe 10%
+   └
+   kernel: —   (0 ms, offline)
+
+━━ bill-surprise: An ER bill from an out-of-network doctor (No Surprises Act)
+
+ 👤 “I got a bill from the ER doctor for $2,300 and they say they are out of network”
+   ┌ A medical bill
+   │ ? Was this emergency care, or care from a provider you didn’t choose at an in-network hospital?
+   │   Asking first: the chance of choosing the wrong next step drops from 19% to 12%.
+   │ ≈ The bill matches what you owe 45% · Insurance hasn’t been applied yet 20% · The bill has an error or doesn’t match your EOB 20%
+   └
+   kernel: bill:ask surprise (certified)   (0.3 ms, offline)
+
+ 👤 Was this emergency care, or care from a provider you didn’t choose at an in-network hospital?  →  yes
+   ┌ A medical bill
+   │ “The No Surprises Act protects you from surprise out-of-network bills for emergency care, and for most care from out-of-network providers at an in-network hospital or surgery center. You should only owe your in-network cost share. I’ve drafted a letter to the provider citing it. It hasn’t been sent.”
+   │ ▸ No Surprises Act letter — ready — needs your OK to send
+   │ ≈ You may be protected from this charge (No Surprises Act) 55% · The bill matches what you owe 19% · Insurance hasn’t been applied yet 13%
+   └
+   kernel: —   (0.4 ms, offline)
+
+━━ denial: A denied MRI: appeal with a hard deadline
+
+ 📄 (pastes a denial)
+   ┌ Denied: cardiac MRI
+   │ ⚠ You generally have 180 days from receiving a denial to file an internal appeal with your plan. Check your letter for your exact date.
+   │ “Your plan says it wasn’t medically necessary. That is exactly what an internal appeal is for, and a letter from your doctor explaining why you need it is the strongest evidence. I’ve drafted your appeal and a request to your doctor for that letter. Neither has been sent.”
+   │ • denial date: 2026-09-25T21:00:00.000Z  (your denial letter · just now)
+   │ ▸ Internal appeal — ready — needs your OK to send
+   │ ▸ Request for letter of medical necessity — ready — needs your OK to send
+   │ ◷ You: file an internal appeal for cardiac MRI — due Wed, Mar 24 (173 days)  [hard deadline]
+   │ ≈ The plan says it wasn’t medically necessary 87% · Prior authorization was missing 4% · A coding or paperwork error 4%
+   └
+   kernel: —   (1.3 ms, offline)
+
+ ⏱  170 day(s) later
+   ┌ Deadline coming up  [attention]
+   │ ⚠ file an internal appeal for cardiac MRI — due Wed, Mar 24 (3 days).
+   │ ◷ You: file an internal appeal for cardiac MRI — due Wed, Mar 24 (3 days)  [hard deadline]
+   └
+   kernel: —   (0.1 ms, offline)
+
+━━ refill: A refill that won’t go through
+
+ 👤 “I can't get my refill of entresto”
+   ┌ Refill: entresto
+   │ ? Has the pharmacy told you anything about it?
+   │   Asking first: the chance of choosing the wrong next step drops from 31% to 10%.
+   │ ≈ Refills remain — the pharmacy just needs the request 35% · No refills left — the prescriber must renew it 30% · The price is the problem 15%
+   └
+   kernel: refill:ask pharmacy_said (certified)   (0.2 ms, offline)
+
+ 👤 Has the pharmacy told you anything about it?  →  needs_approval
+   ┌ Refill: entresto
+   │ “Your insurance wants prior authorization for entresto. Only the prescriber can submit it. I’ve drafted a request asking them to, and I’ll follow up if nothing happens in two business days.”
+   │ ▸ Prior authorization request — ready — needs your OK to send
+   │ ≈ Insurance needs prior authorization 82% · Refills remain — the pharmacy just needs the request 7% · No refills left — the prescriber must renew it 6%
+   └
+   kernel: —   (0.2 ms, offline)
+
+━━ otc: An over-the-counter painkiller with heart medicines
+
+ 👤 “I'm on lisinopril and furosemide”
+   ┌ Noted
+   │ “Added lisinopril and furosemide to your medicine list.”
+   │ • medication: lisinopril  (you said · just now)
+   │ • medication: furosemide  (you said · just now)
+   └
+   kernel: —   (0.4 ms, offline)
+
+ 👤 “can I take advil for my knee?”
+   ┌ Checking advil
+   │ “The Drug Facts label on ibuprofen and naproxen says to ask a doctor before use if you have heart disease, high blood pressure or kidney disease, or take a diuretic. I can’t tell you whether it’s safe for you, but your pharmacist can, usually in a minute. I’ve written the question to ask.”
+   │ • over-the-counter medicine: advil  (you said · just now)
+   │ ▸ Question for your pharmacist about advil — drafted — not sent
+   └
+   kernel: otc:act   (0.3 ms, offline)
+
+━━ appointment: “Book me an appointment” (the old system claimed it had)
+
+ 👤 “please book me an appointment with my cardiologist tomorrow at 10am”
+   ┌ Appointment: cardiologist
+   │ ? Is their earliest opening soon enough for you?
+   │   Asking first: the chance of choosing the wrong next step drops from 25% to 17%.
+   │ ≈ You can book it directly 50% · Your plan needs a referral first 20% · The wait is too long — look for alternatives 20%
+   └
+   kernel: appointment:ask soon_enough (certified)   (0.7 ms, offline)
+
+ 👤 Is their earliest opening soon enough for you?  →  true
+   ┌ Appointment: cardiologist
+   │ ? What kind of plan is it? It’s usually printed on your insurance card.
+   │   Asking first: the chance of choosing the wrong next step drops from 18% to 12%.
+   │ ≈ You can book it directly 67% · Your plan needs a referral first 21% · That provider is out of your network 10%
+   └
+   kernel: —   (0.1 ms, offline)
+
+ 👤 What kind of plan is it? It’s usually printed on your insurance card.  →  yes
+   ┌ Appointment: cardiologist
+   │ ? Is the provider you want in your plan’s network?
+   │   Asking first: the chance of choosing the wrong next step drops from 18% to 13%.
+   │ ≈ You can book it directly 67% · Your plan needs a referral first 21% · That provider is out of your network 10%
+   └
+   kernel: —   (0.1 ms, offline)
+
+ 👤 “did you book it?”
+   ┌ Nothing in progress
+   │ “I haven’t prepared or sent anything yet, so nothing has been booked, sent or confirmed.”
+   └
+   kernel: —   (0.2 ms, offline)
+
+━━ promise: A promise the clinic made, followed up when it’s missed
+
+ 👤 “the office said they would call me back on Tuesday”
+   ┌ I’ll keep track of that
+   │ “Got it — I’ll follow up if it doesn’t happen.”
+   │ ◷ The office: call me back — due Tue, Oct 6 (4 days)
+   └
+   kernel: —   (0.2 ms, offline)
+
+ ⏱  6 day(s) later
+   ┌ Following up: The office  [attention]
+   │ “The office said they would call you back. That was due and I haven’t seen it happen. If they’ve done it, tell me; otherwise here is what to say.”
+   │ ◷ The office: call me back — overdue — was due Tue, Oct 6
+   │ ▸ Call the office — script ready — you make the call
+   └
+   kernel: —   (0.1 ms, offline)
+
+━━ prior-auth: Waiting on a prior authorization the office submitted
+
+ 👤 “my MRI needs prior authorization and I'm still waiting on insurance approval”
+   ┌ Prior approval: MRI
+   │ ? Have you heard anything from your plan about it yet?
+   │   Asking first: the chance of choosing the wrong next step drops from 31% to 13%.
+   │ ≈ Submitted — the plan is still within its decision window 25% · The office may not have submitted it yet 20% · Approved — not scheduled yet 20%
+   └
+   kernel: prior_auth:ask plan_decided   (2 ms, offline)
+
+ 👤 Have you heard anything from your plan about it yet?  →  no_word
+   ┌ Prior approval: MRI
+   │ ? Did your doctor’s office tell you they sent the request to your plan?
+   │   Asking first: the chance of choosing the wrong next step drops from 24% to 11%.
+   │ ≈ Submitted — the plan is still within its decision window 35% · The office may not have submitted it yet 28% · Submitted — the plan is past its usual window 21%
+   └
+   kernel: —   (0.5 ms, offline)
+
+ 👤 Did your doctor’s office tell you they sent the request to your plan?  →  yes
+   ┌ Prior approval: MRI
+   │ ? Do you, or your doctor, think waiting the standard time could seriously harm your health? That’s your call, not mine — it decides whether to ask the plan for a faster review.
+   │   Asking first: the chance of choosing the wrong next step drops from 20% to 10%.
+   │ ≈ Submitted — the plan is still within its decision window 49% · Submitted — the plan is past its usual window 29% · Submitted — you want a faster (expedited) decision 16%
+   └
+   kernel: —   (0.1 ms, offline)
+
+━━ discharge: Home from the hospital: papers into a checklist
+
+ 📄 (pastes a discharge)
+   ┌ Leaving the hospital
+   │ “I read your discharge papers and turned them into a checklist. They ask for a follow-up visit with cardiology within 7 days. I’ve written what to say when you call to book it; nothing is booked yet. They list several medicines. The checklist has a medicine check: mark which ones the papers say are new, changed or stopped, and go through it with your pharmacist or doctor. I can’t tell you what to take, but they can. They mention home care or equipment; I’ve written what to ask if it hasn’t been set up or doesn’t arrive.”
+   │ • discharge followup days: 7 days  (your discharge papers · just now)
+   │ ▸ After the hospital: your checklist — drafted — not sent
+   │ ▸ Call your doctor’s office — script ready — you make the call
+   │ ▸ Call the home care agency or equipment company — script ready — you make the call
+   │ ◷ You: call to book your follow-up visit — due tomorrow
+   │ ◷ You: have your follow-up visit with cardiology — due Fri, Oct 9 (7 days)
+   └
+   kernel: —   (1 ms, offline)
+
+━━ caregiver: Helping a parent when the office won’t talk to you
+
+ 👤 “the doctor won’t talk to me about my dad, I’m trying to help him”
+   ┌ Helping your dad
+   │ “Here’s how to set things up so you can help your dad. First, your dad can sign the office’s HIPAA authorization naming you, so they can talk with you; I’ve drafted a request for that form. Second, most patient portals offer proxy (caregiver) access; I’ve drafted that request too. They haven’t been sent. Even without a form, the office may talk with a family member who is involved in care if your dad doesn’t object, but that’s their call. A health care power of attorney is a separate legal document for making decisions. I can’t give legal advice, but your state’s official form or a local elder-law or legal aid clinic can help.”
+   │ ▸ HIPAA authorization form request — ready — needs your OK to send
+   │ ▸ Patient-portal proxy access request — ready — needs your OK to send
+   │ ▸ Helping your dad: access checklist — drafted — not sent
+   └
+   kernel: caregiver_access:act   (3.3 ms, offline)
+
+━━ charity: A hospital bill you can’t afford (financial assistance)
+
+ 👤 “I can’t afford this hospital bill”
+   ┌ Financial assistance for a hospital bill
+   │ ? Have you already applied to the hospital for financial assistance?
+   │   Asking first: the chance of choosing the wrong next step drops from 19% to 8%.
+   │ ≈ Ask the hospital for financial assistance — you may qualify; the hospital decides 55% · Also ask whether Medicaid could cover this bill 15% · You’ve applied — waiting on the hospital’s decision 15%
+   └
+   ┌ A medical bill
+   │ “I’ll come back to this one as soon as we’ve finished the question above.”
+   │ ≈ The bill matches what you owe 45% · Insurance hasn’t been applied yet 20% · The bill has an error or doesn’t match your EOB 20%
+   └
+   kernel: charity_care:ask fa_status (certified) · bill:ask surprise (certified)   (1.6 ms, offline)
+
+ 👤 Have you already applied to the hospital for financial assistance?  →  not_yet
+   ┌ Financial assistance for a hospital bill
+   │ ⚠ Nonprofit hospitals must accept financial-assistance applications for at least 240 days after the first post-discharge bill. Many hospitals accept applications for longer; ask.
+   │ “It’s worth asking the hospital for financial assistance (sometimes called charity care). You may qualify; the hospital decides, using its own written policy. I’ve drafted a request for the application and a request to keep the bill out of collections while it’s reviewed. They haven’t been sent. The application window counts from your first bill after you left the hospital, so check that date.”
+   │ ▸ Financial assistance application request — ready — needs your OK to send
+   │ ▸ Collections hold request — ready — needs your OK to send
+   │ ▸ Financial assistance: what to gather — drafted — not sent
+   │ ≈ Ask the hospital for financial assistance — you may qualify; the hospital decides 77% · Also ask whether Medicaid could cover this bill 21% · You’ve applied — waiting on the hospital’s decision 1%
+   └
+   ┌ A medical bill
+   │ ? Was this emergency care, or care from a provider you didn’t choose at an in-network hospital?
+   │   Asking first: the chance of choosing the wrong next step drops from 19% to 12%.
+   │ ≈ The bill matches what you owe 45% · Insurance hasn’t been applied yet 20% · The bill has an error or doesn’t match your EOB 20%
+   └
+   kernel: —   (0.8 ms, offline)
+
+━━ emergency: Emergency words: a fixed script and a button the person presses
+
+ 👤 “I have crushing chest pain and my arm is numb”
+   ┌ Important  [urgent]
+   │ ⚠ Chest pain or pressure, especially if it spreads to the arm, jaw or back, or comes with sweating, nausea or shortness of breath, can be a heart attack. Do not wait to see if it passes — call 911.  [call 911 button]
+   └
+   kernel: —   (0.1 ms, offline)

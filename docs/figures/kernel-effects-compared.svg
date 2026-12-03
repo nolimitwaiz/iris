@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" role="img" aria-labelledby="fc-t" width="760" height="180">
+<style>
+svg{--bg:#f7f8fa;--surface:#fdfdfe;--surface-2:#eef1f5;--ink:#10151b;--ink-2:#4a535e;--ink-3:#7b858f;--rule:#dfe4ea;--accent:#2a78d6;--warn:#eb6834;--pass:#1baf7a;--fail:#e34948;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+@media (prefers-color-scheme:dark){svg{--bg:#121619;--surface:#181d21;--surface-2:#1f262b;--ink:#e9edf0;--ink-2:#a8b2bb;--ink-3:#78828c;--rule:#293036;--accent:#3987e5;--warn:#d95926;--pass:#199e70;--fail:#e66767;}}
+.d-box{fill:var(--surface-2);stroke:var(--rule);stroke-width:1}
+.d-gate{fill:var(--surface-2);stroke:var(--accent);stroke-width:1.5}
+.d-store{fill:var(--surface-2);stroke:var(--ink-3);stroke-width:1.5}
+.d-opt{fill:none;stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 3}
+.d-t{font-family:var(--body);font-size:14px;font-weight:500;fill:var(--ink)}
+.d-s{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.d-k{font-family:var(--mono);font-size:11px;font-weight:500;fill:var(--ink)}
+.d-l{font-family:var(--mono);font-size:10.5px;fill:var(--accent)}
+.d-n{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.d-w{stroke:var(--ink-3);stroke-width:1.3;fill:none}
+.d-wa{stroke:var(--accent);stroke-width:1.3;fill:none}
+.d-num{font-family:var(--mono);font-size:10px;fill:var(--ink-3)}
+.p-grid{stroke:var(--rule);stroke-width:1}
+.p-axis{stroke:var(--ink-3);stroke-width:1}
+.p-tick{font-family:var(--mono);font-size:9.5px;fill:var(--ink-3)}
+.p-cat{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.p-val{font-family:var(--mono);font-size:9.5px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.p-ci{stroke:var(--accent);stroke-width:2;stroke-linecap:butt}
+.p-pt{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.p-pool{font-family:var(--mono);font-size:11px;font-weight:500;fill:var(--ink)}
+.p-head{font-family:var(--mono);font-size:10px;letter-spacing:.09em;fill:var(--ink-3)}
+.b-before{fill:var(--warn)}
+.b-after{fill:var(--accent)}
+.b-fail{fill:var(--fail)}
+.leg{font-family:var(--mono);font-size:10.5px;fill:var(--ink-2)}
+.bg{fill:var(--bg)}
+</style>
+<rect class="bg" x="0" y="0" width="760" height="180"/>
+<title id="fc-t">The two pooled effects on one shared scale, showing the gain over the reactive baseline is about seven and a half times the gain over the myopic baseline</title>
+        <text class="p-head" x="0" y="14">BOTH POOLED EFFECTS, ONE SHARED SCALE</text>
+        <line class="p-grid" x1="200" y1="28" x2="200" y2="124"/>
+        <line class="p-grid" x1="300" y1="28" x2="300" y2="124"/>
+        <line class="p-grid" x1="400" y1="28" x2="400" y2="124"/>
+        <line class="p-grid" x1="500" y1="28" x2="500" y2="124"/>
+        <line class="p-grid" x1="600" y1="28" x2="600" y2="124"/>
+
+        <text class="p-cat" x="0" y="54">vs reactive</text>
+        <path class="b-after" d="M276.2,38 L700,38 L700,64 L276.2,64 A4,4 0 0 1 272.2,60 L272.2,42 A4,4 0 0 1 276.2,38 Z"/>
+        <text class="p-val" x="264.2" y="55" text-anchor="end" fill="var(--ink)">&#8722;0.04278</text>
+
+        <text class="p-cat" x="0" y="100">vs myopic</text>
+        <path class="b-after" d="M647.3,84 L700,84 L700,110 L647.3,110 A4,4 0 0 1 643.3,106 L643.3,88 A4,4 0 0 1 647.3,84 Z"/>
+        <text class="p-val" x="635.3" y="101" text-anchor="end" fill="var(--ink)">&#8722;0.00567</text>
+
+        <line class="p-axis" x1="200" y1="124" x2="700" y2="124"/>
+        <text class="p-tick" x="200" y="140" text-anchor="middle">&#8722;0.05</text>
+        <text class="p-tick" x="300" y="140" text-anchor="middle">&#8722;0.04</text>
+        <text class="p-tick" x="400" y="140" text-anchor="middle">&#8722;0.03</text>
+        <text class="p-tick" x="500" y="140" text-anchor="middle">&#8722;0.02</text>
+        <text class="p-tick" x="600" y="140" text-anchor="middle">&#8722;0.01</text>
+        <text class="p-tick" x="700" y="140" text-anchor="middle">0</text>
+        <text class="p-tick" x="200" y="164">bars grow leftward from zero &#183; longer is a larger reduction in loss</text>
+</svg>

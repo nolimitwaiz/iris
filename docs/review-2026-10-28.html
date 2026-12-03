@@ -1,0 +1,311 @@
+<title>Where Iris Stands</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300&display=swap">
+<style>
+/* Layout: single measured column; the architecture runs as a vertical spine with
+   annotations hanging to the right, collapsing under each stage on narrow screens. */
+:root{
+  --bg:#FCFCFB; --surface:#FFFFFF; --sunk:#F4F3F1;
+  --fg:#15140F; --fg-2:#56534A; --fg-3:#8B877C;
+  --line:#E4E2DC; --line-2:#CFCCC3;
+  --accent:#D4631F; --accent-soft:#FBEDE4;
+  --ok:#4C7A60; --info:#4A7FB5; --warn:#B07A1F; --bad:#C0392B;
+  --display:"Newsreader",Georgia,serif;
+  --sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C0C0B; --surface:#141413; --sunk:#1B1B19;
+  --fg:#F2F1EC; --fg-2:#A8A49A; --fg-3:#76726A;
+  --line:#262523; --line-2:#3A3835;
+  --accent:#E8783A; --accent-soft:#2A1A10;
+  --ok:#6FA585; --info:#74A6D8; --warn:#D4A24A; --bad:#E0614F;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C0C0B; --surface:#141413; --sunk:#1B1B19;
+  --fg:#F2F1EC; --fg-2:#A8A49A; --fg-3:#76726A;
+  --line:#262523; --line-2:#3A3835;
+  --accent:#E8783A; --accent-soft:#2A1A10;
+  --ok:#6FA585; --info:#74A6D8; --warn:#D4A24A; --bad:#E0614F;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:48px 80px}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,46px);font-weight:700;letter-spacing:-.025em;line-height:1.08}
+h2{font-size:clamp(21px,3.4vw,27px);font-weight:700;letter-spacing:-.018em;line-height:1.2}
+h3{font-size:16px;font-weight:700;letter-spacing:-.005em}
+p{margin:0}
+a{color:var(--accent)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-3)}
+.lede{font-size:18px;color:var(--fg-2);max-width:62ch}
+.sec{margin-top:64px;display:flex;flex-direction:column;gap:18px}
+.sec>p,.sec>ul,.sec>ol{max-width:68ch}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+.secnum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.secnum .n{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:9px}
+li::marker{color:var(--fg-3)}
+code{font-family:var(--mono);font-size:.88em;background:var(--sunk);padding:1px 5px;border-radius:4px;border:1px solid var(--line)}
+strong{font-weight:700}
+.quote{font-family:var(--display);font-style:italic;font-size:clamp(20px,3.2vw,25px);line-height:1.38;color:var(--fg);border-left:2px solid var(--accent);padding-left:20px;max-width:58ch}
+
+/* metric strip */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.metric{background:var(--surface);padding:13px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.metric .v{font-family:var(--mono);font-size:19px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.metric .k{font-size:11.5px;color:var(--fg-3);line-height:1.3}
+
+/* architecture spine */
+.arch{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.stage{display:grid;grid-template-columns:168px 1fr;gap:22px;align-items:start;padding:15px 0;border-top:1px solid var(--line);min-width:0}
+.stage:first-child{border-top:0}
+.slab{background:var(--surface);border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.slab .nm{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.02em;line-height:1.3}
+.slab .sub{font-size:11px;color:var(--fg-3);line-height:1.35}
+.slab.key{border-color:var(--accent);background:var(--accent-soft)}
+.slab.key .nm{color:var(--accent)}
+.slab.floor{border-color:var(--bad)}
+.slab.floor .nm{color:var(--bad)}
+.note{font-size:14.5px;color:var(--fg-2);min-width:0;padding-top:2px}
+.note b{color:var(--fg);font-weight:700}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg-3);margin-right:6px;vertical-align:1px}
+.tag.new{border-color:var(--accent);color:var(--accent)}
+@media(max-width:620px){.stage{grid-template-columns:1fr;gap:9px}}
+
+/* comparison table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-3);font-weight:400;background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* verdict cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:15px 16px;background:var(--surface);display:flex;flex-direction:column;gap:7px;min-width:0}
+.card .hd{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.card p{font-size:14px;color:var(--fg-2)}
+.d-bad{background:var(--bad)} .d-warn{background:var(--warn)} .d-ok{background:var(--ok)} .d-info{background:var(--info)}
+
+/* fail list */
+.fail{border-left:2px solid var(--line-2);padding-left:18px;display:flex;flex-direction:column;gap:16px}
+.fail .item{display:flex;flex-direction:column;gap:4px}
+.fail .h{font-size:14.5px;font-weight:700}
+.fail .b{font-size:14px;color:var(--fg-2)}
+.sources{font-size:12.5px;color:var(--fg-3);display:flex;flex-direction:column;gap:5px}
+.sources a{color:var(--fg-2);text-decoration-color:var(--line-2)}
+.foot{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--fg-3)}
+</style>
+
+<div class="wrap">
+
+  <div class="eyebrow">Codebase + landscape review · 28 October 2026</div>
+  <p style="margin-top:12px;font-size:13px;color:var(--fg-3)">Historical review, kept as written. Paths are as they were then: <code>backend/</code> and <code>frontend/</code> are now under <code>generation-1/</code>, <code>iris2/</code> is <code>generation-2/</code>, and <code>legacy/</code>, <code>eve/</code> and <code>gaze/</code> are kept in the private archive or outside this repository. A planning document listed below is not included.</p>
+  <h1 style="margin-top:12px">Where Iris stands</h1>
+  <p class="lede" style="margin-top:16px">Two systems live in <code>~/Desktop/iris-project</code>. One is a clinical agent with a year of scar tissue. The other is a five-week-old rewrite built around a single invariant that most funded agent companies cannot state. This is what is actually there, what is actually proven, and where the open ground is.</p>
+
+  <div class="metrics" style="margin-top:34px">
+    <div class="metric"><span class="v">12,475</span><span class="k">Iris 1 backend lines</span></div>
+    <div class="metric"><span class="v">4,452</span><span class="k">Iris 2 engine lines</span></div>
+    <div class="metric"><span class="v">28/28</span><span class="k">Iris 2 tests pass</span></div>
+    <div class="metric"><span class="v">0</span><span class="k">head-to-head benchmarks</span></div>
+    <div class="metric"><span class="v">0</span><span class="k">clinician-reviewed holds</span></div>
+    <div class="metric"><span class="v">5</span><span class="k">days to YC deadline</span></div>
+  </div>
+
+  <!-- 1 -->
+  <section class="sec">
+    <div class="secnum"><span class="n">01</span><h2>The folder</h2></div>
+    <p>It is <code>~/Desktop/iris-project</code>, git-clean, everything committed as of <code>a9b2167</code>. Six live subtrees, and the names do not tell you which matter.</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Path</th><th>What it is</th><th>Status</th></tr>
+        <tr><td><code>iris2/</code></td><td>The rewrite. Zero dependencies, runs offline, ledger + decision kernel + claim checker</td><td><strong>The live thesis</strong></td></tr>
+        <tr><td><code>backend/</code> <code>frontend/</code></td><td>Iris 1. Gemini agent loop, 29 tools, Sentry supervisor, Möbius memory UI</td><td>Reference / scar tissue</td></tr>
+        <tr><td><code>eve/</code></td><td>Model scope and landscape docs. No training code has ever run</td><td>Paper only</td></tr>
+        <tr><td><code>eve-memory/</code> <code>gaze/</code></td><td>Separate research questions (episodic memory horizon; gaze grounding)</td><td>Side lanes</td></tr>
+        <tr><td><code>docs/</code></td><td><code>SCOPE_2026-09.md</code>, <code>REVIEW_BRIEF_2026-09.md</code>, <code>AUTH.md</code></td><td>Current strategy</td></tr>
+        <tr><td><code>legacy/</code> <code>ios/</code></td><td>Five prior generations; an iOS app that has never compiled</td><td>Dead weight</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="sec">
+    <div class="secnum"><span class="n">02</span><h2>How Iris 2 works</h2></div>
+    <p>Everything flows one direction, and the last step is a gate. A language model may help read messy text, but it is never in charge of a number, a decision, or an action.</p>
+
+    <div class="arch">
+      <div class="stage">
+        <div class="slab"><span class="nm">input</span><span class="sub">text · voice · photo or pasted document · a tap</span></div>
+        <div class="note">One entry point for every modality. Voice is off until switched on; <code>?mute=1</code> kills audio and the microphone entirely.</div>
+      </div>
+      <div class="stage">
+        <div class="slab floor"><span class="nm">safety floor</span><span class="sub">fixed public warning signs → call button</span></div>
+        <div class="note"><b>Deliberately dumb, deliberately first.</b> Fixed script, no deliberation, and Iris never places the call — the person presses the button. This is what keeps the product outside the FDA device definition.</div>
+      </div>
+      <div class="stage">
+        <div class="slab"><span class="nm">understand</span><span class="sub">offline parser + optional model</span></div>
+        <div class="note">Numbers, units, dates, money, medicines and promises are extracted deterministically. A model <b>may add but never overwrite</b> a parsed number.</div>
+      </div>
+      <div class="stage">
+        <div class="slab key"><span class="nm">LEDGER</span><span class="sub">facts · provenance · time · supersession</span></div>
+        <div class="note"><span class="tag new">spine</span>Every fact carries where it came from and when. Newer facts supersede older ones; two sources disagreeing about the same moment opens a <b>contradiction</b> rather than silently picking a winner.</div>
+      </div>
+      <div class="stage">
+        <div class="slab"><span class="nm">situations</span><span class="sub">13 patient problems as data</span></div>
+        <div class="note">Bills, denials, prior auth, refills, records, discharge, Medicaid renewal, FSA, charity care, caregiver access, care plan. Each is a hypothesis set with losses, not a script.</div>
+      </div>
+      <div class="stage">
+        <div class="slab key"><span class="nm">DECISION KERNEL</span><span class="sub">act · ask one question · wait</span></div>
+        <div class="note"><span class="tag new">research</span>Bayesian belief over what is going on, choice by expected loss with lookahead, stopping when interval bounds <b>certify</b> the choice. Measured: finds a two-step plan at expected loss 0.10 where a greedy policy defers at 0.30.</div>
+      </div>
+      <div class="stage">
+        <div class="slab"><span class="nm">actions</span><span class="sub">read · draft · local · external</span></div>
+        <div class="note">External actions wait for an explicit yes and <b>require a receipt</b>. With no connector an action becomes "ready for you to send", and only the person's own "I sent it" closes it.</div>
+      </div>
+      <div class="stage">
+        <div class="slab"><span class="nm">commitments</span><span class="sub">promises with due times</span></div>
+        <div class="note">Yours, the clinic's, the insurer's. Reply clocks start only once something is <b>actually sent</b>. Overdue promises generate follow-up. Checked against real regulatory deadlines.</div>
+      </div>
+      <div class="stage">
+        <div class="slab"><span class="nm">surfaces</span><span class="sub">UI built from ledger ids</span></div>
+        <div class="note">The interface is generated from fact ids, not from model prose. Speech is derived from the same blocks line by line, so <b>screen and voice cannot disagree</b>.</div>
+      </div>
+      <div class="stage">
+        <div class="slab key"><span class="nm">CLAIM CHECKER</span><span class="sub">the gate · every sentence</span></div>
+        <div class="note"><span class="tag new">the invariant</span>A completion claim must match an action that is <code>done</code> with an outside-world receipt. Every number must equal a referenced fact. Failing sentences are rewritten to the honest state or dropped — <b>identically for voice and screen, with or without a model</b>.</div>
+      </div>
+      <div class="stage">
+        <div class="slab"><span class="nm">output</span><span class="sub">what the person sees and hears</span></div>
+        <div class="note">79 lines of code stand between the model and the person. That is the whole product.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="sec">
+    <div class="secnum"><span class="n">03</span><h2>What makes it different</h2></div>
+    <p class="quote">Nothing is spoken or shown unless it resolves to a live ledger fact with provenance, or to an action with a receipt.</p>
+    <p>The pieces all have prior art: receipts for agent actions, bi-temporal memory with supersession, value-of-information decisions, declarative generative UI. The defensible claim is narrower and better: <strong>the invariant is enforced at the moment of output</strong>, for both voice and screen, whether or not a model is involved.</p>
+    <p>That matters because of one number. In 2026 agent benchmarks, <strong>"false success" — reporting completion the environment does not show — is 45–48% of failures on tau2-bench and 75.8% on AppWorld</strong>. It is the single largest failure class in agents. In Iris 2 it is not reduced. It is <em>unrepresentable</em>.</p>
+    <p>This is not theoretical. Iris 1 told a real user <em>"I've alerted your care team"</em> having run no tool at all. Nothing caught it. That sentence is why the gate exists, and it is now a passing regression test.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="sec">
+    <div class="secnum"><span class="n">04</span><h2>What is actually proven — and what isn't</h2></div>
+    <p>You asked for correlation with downstream task performance against other agents. The honest answer is that <strong>no such test exists in this repo</strong>. Here is the full extent of the evidence.</p>
+
+    <div class="cards">
+      <div class="card"><div class="hd"><span class="dot d-ok"></span><h3>What we have</h3></div>
+        <p>28 offline deterministic tests, all passing. Type check clean. Per-turn latency 0.1–25&nbsp;ms on an M5 Pro with no network. Three regression tests derived from real observed failures. One decision-kernel result: expected loss 0.10 vs a greedy 0.30, certified by bounds.</p></div>
+      <div class="card"><div class="hd"><span class="dot d-bad"></span><h3>What we do not have</h3></div>
+        <p>No head-to-head against another agent. No public benchmark run — not tau2-bench, not AppWorld, not MedAgentBench. No correlation between any internal metric and a downstream outcome. No human evaluation. No external validity of any kind.</p></div>
+    </div>
+
+    <p>So the claim "we are better" is currently <strong>unsupported</strong>. The claim "we make a specific failure class impossible, and here is the code that does it" <em>is</em> supported, and is the stronger claim anyway because it is structural rather than statistical.</p>
+    <p><b>The cheapest fix is also the most credible one.</b> The false-success paper measures exactly the thing the claim checker blocks, on public trajectories. Running Iris 2's checker over tau2-bench and AppWorld trajectories and reporting how many false-success failures it catches is a weekend of work, needs no new data, no training, no clinical partner — and converts the central claim from an assertion into a number.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="sec">
+    <div class="secnum"><span class="n">05</span><h2>The criticism</h2></div>
+    <p>Taking the project seriously means being hard on it. In rough order of how much each should worry you.</p>
+    <div class="fail">
+      <div class="item"><div class="h">The flagship asset was never collected</div><div class="b">Sentry has held <strong>150 responses. Zero have ever been reviewed.</strong> <code>provider_corrections</code> has <strong>0 rows</strong>. Every strategy doc argues the agent's decision record is the one thing a better-funded team cannot buy — and the table meant to hold it is empty. The moat is a hypothesis with no data behind it.</div></div>
+      <div class="item"><div class="h">Iris 1 threw away its own decisions for 868 conversations</div><div class="b">The <code>conversations</code> table always had <code>tool_name</code>, <code>tool_args</code>, <code>tool_result</code> columns. No call site ever passed them. Tools fired on every clinical turn and <strong>not one invocation was recorded</strong>. Fixed in August, but the historical record is unrecoverable.</div></div>
+      <div class="item"><div class="h">The memory curator is effectively dead</div><div class="b">Roughly <strong>one note per 868 conversations</strong>. The memory architecture that the Möbius surface exists to visualise has almost nothing in it. The visualisation is more finished than the thing it visualises.</div></div>
+      <div class="item"><div class="h">Six generations, one unfinished product</div><div class="b"><code>legacy/</code> holds five prior Iris systems. <code>ios/</code> has never compiled. <code>eve/training</code> has never run. <code>eve-memory/</code> and <code>gaze/</code> are two more research lanes opened while the first was unfinished. The pattern is starting over rather than finishing, and <strong>iris2 is the sixth start</strong>.</div></div>
+      <div class="item"><div class="h">Deployment is a Potemkin village</div><div class="b">Vercel front end live and serving; Railway backend 404 on every route; Supabase paused twice. A user reaching the production URL hits a working interface wired to nothing.</div></div>
+      <div class="item"><div class="h">Nobody outside has used either system</div><div class="b">167 patients and 868 conversations are almost entirely synthetic and eval rows. Voice has never been verified with a real microphone. There is no design partner, no pilot, no outside user. Every claim about what patients need is inference, not observation.</div></div>
+      <div class="item"><div class="h">The YC plan's six weeks have passed</div><div class="b">Written 22 September with a week-by-week plan whose evidence milestones were <em>10 interviews, 3 families, first paying user</em>. It is 28 October. The commits since are engineering. <strong>None of the evidence milestones appear to have been met, and the application is due in five days.</strong></div></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="sec">
+    <div class="secnum"><span class="n">06</span><h2>What everyone else is building</h2></div>
+    <p>I checked the current landscape rather than relying on the September notes. The pattern is unambiguous: <strong>the money is on the institution's side of the phone.</strong></p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Company</th><th>What it does</th><th>Whose side</th><th>Signal</th></tr>
+        <tr><td>Assort Health</td><td>Patient phone calls for provider front offices</td><td>Provider</td><td class="num">$1.2B val.</td></tr>
+        <tr><td>Hippocratic AI</td><td>Supervised clinical voice-agent orchestration</td><td>Provider</td><td class="num">$3.5B val.</td></tr>
+        <tr><td>OpenEvidence</td><td>Clinical evidence retrieval for clinicians</td><td>Clinician</td><td class="num">$12B val.</td></tr>
+        <tr><td>Abridge</td><td>Ambient clinical documentation</td><td>Clinician</td><td class="num">$117M ARR</td></tr>
+        <tr><td>Infinitus</td><td>Agent calls payers on the provider's behalf</td><td>Provider</td><td>—</td></tr>
+        <tr><td>Candid Health</td><td>Billing automation for clinics</td><td>Provider</td><td class="num">$120M&nbsp;D</td></tr>
+        <tr><td>Claimable</td><td>Patient denial appeals, $50/case, 85+ drugs</td><td><strong>Patient</strong></td><td class="num">$10M</td></tr>
+        <tr><td>Counterforce Health</td><td>Free patient appeals, grant funded</td><td><strong>Patient</strong></td><td>Nonprofit</td></tr>
+      </table>
+    </div>
+    <p><strong>YC's own 2026 batches say the same thing.</strong> Kairos (dental practice calls), Elite (practice front office), Beacon (primary-care assistants), MochaCare (home-care agency scaling), Kaigo (Medicare post-discharge calls for providers), Rovi (employer-sponsored navigation). Cova is the closest to the patient — and it is a licensed home-care agency that helps family caregivers get <em>paid</em>, not an agent that does their paperwork.</p>
+    <p>Across every batch, the buyer is an institution with a budget line. Nobody sells the patient an agent that can hold the line against those agents.</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="sec">
+    <div class="secnum"><span class="n">07</span><h2>Where they are weak</h2></div>
+    <div class="cards">
+      <div class="card"><div class="hd"><span class="dot d-warn"></span><h3>Receipts don't prove correctness</h3></div><p>The agent-receipt space is crowded — Ed25519 signatures, hash chains, IETF drafts. But a receipt can be signed just as cleanly for a wrong answer as a right one, and a valid receipt does not prove the event happened or the log is complete. Everyone is proving <em>what the agent did</em>. Nobody is stopping it from <em>saying what it didn't do</em>.</p></div>
+      <div class="card"><div class="hd"><span class="dot d-warn"></span><h3>Institution-side agents inherit the conflict</h3></div><p>An agent sold to a provider optimises collections and throughput. An agent sold to a payer optimises cost. Neither can be the patient's advocate, because the patient does not sign the cheque. This is structural, not a product gap they can close.</p></div>
+      <div class="card"><div class="hd"><span class="dot d-warn"></span><h3>Appeal tools are single-shot</h3></div><p>Claimable is per-case and drug-specific. Counterforce is free but narrow. Both handle the letter. Neither tracks the 7-day prior-auth clock, the 180-day appeal deadline, the 240-day charity-care window, or whether the clinic did what it promised. The <em>case</em> is solved; the <em>campaign</em> is not.</p></div>
+      <div class="card"><div class="hd"><span class="dot d-bad"></span><h3>And the one that threatens us</h3></div><p>Consumer caregiver apps price at $12–25/month against genuinely free alternatives (CaringBridge, Lotsa Helping Hands), and public programs increasingly pay family caregivers directly. The YC plan's $25–40/month subscription is priced into the teeth of a free market.</p></div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="sec">
+    <div class="secnum"><span class="n">08</span><h2>The open ground</h2></div>
+    <p>Problems with real money attached, outside FDA device rules, with no funded product found:</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Gap</th><th>Size of the problem</th></tr>
+        <tr><td>Denials nobody appeals</td><td>20% of in-network ACA claims denied; <strong>under 1% appealed</strong></td></tr>
+        <tr><td>Charity care never offered</td><td>45% of nonprofit hospitals bill patients who were eligible</td></tr>
+        <tr><td>Medicaid renewal paperwork</td><td>25M disenrolled in the unwinding; <strong>69% for paperwork</strong>, not ineligibility</td></tr>
+        <tr><td>FSA forfeiture</td><td>$3–4.5B abandoned every year</td></tr>
+        <tr><td>Discharge comprehension</td><td>Only 10% of heart-failure patients understood all their instructions</td></tr>
+        <tr><td>Prior-auth tracking for patients</td><td>No funded consumer product found</td></tr>
+        <tr><td>Unpaid caregiving labour</td><td>63M caregivers doing coordination for free</td></tr>
+      </table>
+    </div>
+    <p>Each of these is a <strong>deadline</strong> attached to a <strong>document</strong> attached to <strong>money</strong>. That is precisely the shape Iris 2's ledger, commitment clocks and claim checker were built for. The architecture and the market gap genuinely line up — which is rare, and is the strongest thing in this review.</p>
+  </section>
+
+  <!-- 9 -->
+  <section class="sec">
+    <div class="secnum"><span class="n">09</span><h2>What I would change</h2></div>
+    <ol>
+      <li><strong>Stop building. The code is not the bottleneck.</strong> 4,452 lines of a well-designed engine with 28 green tests is enough to show anyone. Zero outside users is the bottleneck, and no amount of further engineering touches it.</li>
+      <li><strong>Price per case and per recovery, not per month.</strong> Claimable charges $50/case against a free competitor and is still funded. A subscription competes with free; a share of a recovered bill competes with nothing, and the caregiver only pays when money comes back.</li>
+      <li><strong>Run the claim checker on public agent trajectories this week.</strong> It converts the only differentiated claim from prose into a measurement, costs nothing but a weekend, and is the single highest-value piece of evidence available before 2 November.</li>
+      <li><strong>Pick one deadline-shaped problem and do it for three real people.</strong> Prior auth or an appeal. Not a pilot programme — three families you can call tonight. The YC answer to "how do you know people want this" cannot be an architecture diagram.</li>
+      <li><strong>Delete or archive <code>legacy/</code>, <code>ios/</code>, <code>eve/training</code>, <code>gaze/</code>.</strong> Six generations in one tree is a signal about focus that a reviewer will read correctly.</li>
+      <li><strong>Make the empty hold queue the first pilot artefact.</strong> If the decision record is the moat, then one clinician reviewing fifty holds is worth more than another quarter of engineering — and it is the only thing that turns the Eve story from a plan into an asset.</li>
+    </ol>
+    <p>On <em>personal intelligence</em>: the ledger already is one. A bi-temporal store of facts with provenance, supersession and explicit contradictions is a far better substrate for a personal model than a chat history or a vector index, because it knows what it knows, when it learned it, and where disagreements sit. The part that is missing is not memory — it is a reason for someone to keep feeding it. Paperwork with deadlines and money attached is that reason.</p>
+  </section>
+
+  <section class="sec">
+    <hr class="rule">
+    <div class="sources">
+      <span class="eyebrow" style="margin-bottom:4px">Sources</span>
+      <a href="https://arxiv.org/pdf/2606.09863">arXiv 2606.09863 — false success across tau2-bench and AppWorld</a>
+      <a href="https://www.ycombinator.com/companies/industry/digital-health">Y Combinator — digital health companies</a>
+      <a href="https://www.bloomberg.com/news/features/2026-04-22/ai-and-mark-cuban-among-startup-s-tools-to-fight-denied-health-care-claims">Bloomberg — Claimable</a>
+      <a href="https://en.wikipedia.org/wiki/Counterforce_Health">Counterforce Health</a>
+      <a href="https://www.thestreet.com/crypto/artificial-intelligence/doctors-keep-losing-to-insurance-paperwork-this-ai-startup-built-them-a-weapon">TheStreet — AI billing funding, Candid Health</a>
+      <a href="https://github.com/JaredKlopstein/provenant/issues/168">Competitive map — agent receipts and tamper-evident logs</a>
+      <a href="https://microsoft.github.io/ai-agents-for-beginners/18-securing-ai-agents/">Microsoft — cryptographic receipts and their limits</a>
+      <a href="https://caringvillage.com/blog/caregiver-tech/caregiver-apps-for-families/">Caring Village — family caregiver app pricing</a>
+      <span style="margin-top:6px">Denial, charity-care, Medicaid, FSA and discharge figures are carried from <code>iris2/docs/research/2026-10-02_findings.md</code>, which cites KFF and related sources read on 2 October. Verify before using any figure in the application.</span>
+    </div>
+    <p class="foot">Read from the repository at <code>~/Desktop/iris-project</code> on 28 October 2026. Code figures measured, not estimated. Company valuations and funding are as reported in the linked coverage; Claimable's overturn rate is self-reported.</p>
+  </section>
+
+</div>

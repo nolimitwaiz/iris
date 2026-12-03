@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="fe-t" width="760" height="190">
+<style>
+svg{--bg:#f7f8fa;--surface:#fdfdfe;--surface-2:#eef1f5;--ink:#10151b;--ink-2:#4a535e;--ink-3:#7b858f;--rule:#dfe4ea;--accent:#2a78d6;--warn:#eb6834;--pass:#1baf7a;--fail:#e34948;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+@media (prefers-color-scheme:dark){svg{--bg:#121619;--surface:#181d21;--surface-2:#1f262b;--ink:#e9edf0;--ink-2:#a8b2bb;--ink-3:#78828c;--rule:#293036;--accent:#3987e5;--warn:#d95926;--pass:#199e70;--fail:#e66767;}}
+.d-box{fill:var(--surface-2);stroke:var(--rule);stroke-width:1}
+.d-gate{fill:var(--surface-2);stroke:var(--accent);stroke-width:1.5}
+.d-store{fill:var(--surface-2);stroke:var(--ink-3);stroke-width:1.5}
+.d-opt{fill:none;stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 3}
+.d-t{font-family:var(--body);font-size:14px;font-weight:500;fill:var(--ink)}
+.d-s{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.d-k{font-family:var(--mono);font-size:11px;font-weight:500;fill:var(--ink)}
+.d-l{font-family:var(--mono);font-size:10.5px;fill:var(--accent)}
+.d-n{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.d-w{stroke:var(--ink-3);stroke-width:1.3;fill:none}
+.d-wa{stroke:var(--accent);stroke-width:1.3;fill:none}
+.d-num{font-family:var(--mono);font-size:10px;fill:var(--ink-3)}
+.p-grid{stroke:var(--rule);stroke-width:1}
+.p-axis{stroke:var(--ink-3);stroke-width:1}
+.p-tick{font-family:var(--mono);font-size:9.5px;fill:var(--ink-3)}
+.p-cat{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.p-val{font-family:var(--mono);font-size:9.5px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.p-ci{stroke:var(--accent);stroke-width:2;stroke-linecap:butt}
+.p-pt{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.p-pool{font-family:var(--mono);font-size:11px;font-weight:500;fill:var(--ink)}
+.p-head{font-family:var(--mono);font-size:10px;letter-spacing:.09em;fill:var(--ink-3)}
+.b-before{fill:var(--warn)}
+.b-after{fill:var(--accent)}
+.b-fail{fill:var(--fail)}
+.leg{font-family:var(--mono);font-size:10.5px;fill:var(--ink-2)}
+.bg{fill:var(--bg)}
+</style>
+<rect class="bg" x="0" y="0" width="760" height="190"/>
+<title id="fe-t">False completion as a share of all agent failures: 45 to 48 percent on tau2-bench, 75.8 percent on AppWorld</title>
+        <text class="p-head" x="0" y="14">FALSE COMPLETION AS A SHARE OF ALL FAILURES &#8212; MEASURED IN OTHER AGENTS, NOT IN IRIS</text>
+        <line class="p-grid" x1="332.5" y1="34" x2="332.5" y2="132"/>
+        <line class="p-grid" x1="455" y1="34" x2="455" y2="132"/>
+        <line class="p-grid" x1="577.5" y1="34" x2="577.5" y2="132"/>
+        <line class="p-grid" x1="700" y1="34" x2="700" y2="132"/>
+
+        <text class="p-cat" x="0" y="60">tau2-bench</text>
+        <path class="b-fail" d="M210,44 H433.8 A4,4 0 0 1 437.8,48 V60 A4,4 0 0 1 433.8,64 H210 Z"/>
+        <line x1="430.5" y1="54" x2="445.2" y2="54" stroke="var(--ink)" stroke-width="1.5"/>
+        <line x1="430.5" y1="49" x2="430.5" y2="59" stroke="var(--ink)" stroke-width="1.5"/>
+        <line x1="445.2" y1="49" x2="445.2" y2="59" stroke="var(--ink)" stroke-width="1.5"/>
+        <text class="p-val" x="455" y="58" fill="var(--ink)">45&#8211;48%</text>
+
+        <text class="p-cat" x="0" y="106">AppWorld</text>
+        <path class="b-fail" d="M210,90 H577.4 A4,4 0 0 1 581.4,94 V106 A4,4 0 0 1 577.4,110 H210 Z"/>
+        <text class="p-val" x="591" y="104" fill="var(--ink)">75.8%</text>
+
+        <line class="p-axis" x1="210" y1="132" x2="700" y2="132"/>
+        <text class="p-tick" x="210" y="148" text-anchor="middle">0</text>
+        <text class="p-tick" x="332.5" y="148" text-anchor="middle">25</text>
+        <text class="p-tick" x="455" y="148" text-anchor="middle">50</text>
+        <text class="p-tick" x="577.5" y="148" text-anchor="middle">75</text>
+        <text class="p-tick" x="700" y="148" text-anchor="middle">100</text>
+        <text class="p-tick" x="210" y="172">per cent of failures that were false completion claims &#183; source: arXiv 2606.09863</text>
+</svg>

@@ -1,0 +1,36 @@
+✔ regression 1: swelling + "gained 3 pounds since yesterday" follows the plan (old system said green) (43.3295ms)
+✔ regression 2: "has my weight been trending up" answers from the ledger, instantly, without inventing (3.722334ms)
+✔ regression 3: "book me an appointment" never claims a booking, and "did you book it?" tells the truth (2.709125ms)
+✔ emergency floor: fixed script with a call button the person presses; Iris takes no action itself (3.37875ms)
+✔ a reply clock only starts once the message is actually sent (1.690958ms)
+✔ relayed promises are tracked and followed up when missed (0.742333ms)
+✔ bill vs EOB mismatch leads to a dispute letter with the numbers from both documents (1.931459ms)
+✔ denial letter → appeal path with a hard 180-day deadline (1.713291ms)
+✔ over-the-counter: reads back the label and drafts a pharmacist question, never says safe or unsafe (0.628917ms)
+✔ every number on screen resolves to a fact with provenance (1.222208ms)
+✔ the same engine runs with no API keys (0.17175ms)
+✔ sha256 matches the standard test vector (1.161667ms)
+✔ kernel: plans two steps ahead for complementary evidence (greedy would defer) (1.044292ms)
+✔ every authored situation model is a valid probability model (0.129ms)
+✔ ledger: newer state supersedes, series dedupe, stated change kept, no invented baseline (7.10675ms)
+✔ ledger: two sources disagreeing about the same moment opens a contradiction (0.13225ms)
+✔ actions: drafts are done with a hash; external waits, blocks without a connector, and only a person or connector closes it (34.620833ms)
+✔ claims: an unreceipted completion claim or an unsupported number is caught (1.842458ms)
+✔ every new situation model is a valid probability model (0.782542ms)
+✔ prior auth: submitted, nothing heard → tracks the plan’s 7-day window as a hard plan deadline (41.176292ms)
+✔ prior auth: the person says it is urgent → expedited request drafted; the 3-day clock starts only once sent (6.61675ms)
+✔ discharge: pasted papers become a checklist with the follow-up window and a medicine check (5.567416ms)
+✔ benefits renewal: return-by date the person gave is a hard deadline; form checklist drafted (1.406375ms)
+✔ benefits renewal: coverage already ended → reconsideration request, 90-day window as a hard deadline (0.871ms)
+✔ FSA: a receipt request with a stated deadline → proof checklist, hard deadline, no tax advice (0.711875ms)
+✔ charity care: pairs with the pasted bill, never says “you qualify”, hard 240-day window from the date of service (5.8365ms)
+✔ caregiver: HIPAA authorization and portal proxy requests drafted, POA flagged as separate legal paperwork (1.022791ms)
+✔ existing intents are not stolen by the new situations (2.019958ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 194.561167

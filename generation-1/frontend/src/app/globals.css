@@ -1,0 +1,285 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Tailwind's `dark:` variant keyed off a `.dark` class that nothing in the app ever set,
+ * so every `dark:` utility was dead while the CSS variables below quietly followed the
+ * system. Both now agree on one source of truth: `data-theme` on <html>, written before
+ * first paint by the script in layout.tsx.
+ */
+@custom-variant dark (&:is([data-theme="dark"] *, [data-theme="dark"]));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ═══ LIGHT MODE — warm white + dark text + orange ═══ */
+/* Also the explicit choice: [data-theme="light"] must beat the system preference below. */
+:root,
+:root[data-theme='light'] {
+  --background: #FAFAF8;
+  --foreground: #1A1A1A;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
+  --primary: #E8783A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F0F0EE;
+  --secondary-foreground: #1A1A1A;
+  --muted: #F0F0EE;
+  --muted-foreground: #888888;
+  --accent: #F0F0EE;
+  --accent-foreground: #1A1A1A;
+  --destructive: #D4776B;
+  --border: #E8E8E4;
+  --input: #E8E8E4;
+  --ring: #E8783A;
+  --chart-1: #5B8A6F;
+  --chart-2: #E8783A;
+  --chart-3: #D4A76A;
+  --chart-4: #6B9BD2;
+  --chart-5: #D4776B;
+  --radius: 0.75rem;
+  --sidebar: #FAFAF8;
+  --sidebar-foreground: #1A1A1A;
+  --sidebar-primary: #1A1A1A;
+  --sidebar-primary-foreground: #FAFAF8;
+  --sidebar-accent: #F0F0EE;
+  --sidebar-accent-foreground: #1A1A1A;
+  --sidebar-border: #E8E8E4;
+  --sidebar-ring: #E8783A;
+}
+
+/*
+ * ═══ DARK MODE — black + white text + orange ═══
+ *
+ * Two selectors, one palette:
+ *   [data-theme="dark"]              — the user chose dark, or chose "system" and the
+ *                                      system is dark (the boot script resolves it)
+ *   :root:not([data-theme]) + media  — the moment before that script runs, and the
+ *                                      no-JS case. Without it the page flashes white.
+ */
+/* The dark palette, written once. Nothing consumes these directly. */
+:root {
+  --d-background: #000000;
+  --d-foreground: #FFFFFF;
+  --d-card: #111111;
+  --d-popover: #111111;
+  --d-secondary: #1A1A1A;
+  --d-muted-foreground: #666666;
+  --d-border: #222222;
+  --d-sidebar: #111111;
+  --d-sidebar-primary: #FFFFFF;
+  --d-sidebar-primary-foreground: #111111;
+}
+
+/*
+ * Applied in two places, because CSS cannot put a selector and a media query in one rule:
+ *   [data-theme="dark"]     — resolved choice, written before paint by layout.tsx
+ *   :not([data-theme]) + media — the instant before that script runs, and the no-JS
+ *                             case. Without it a dark-mode user gets a white flash.
+ * Keep the two bodies identical.
+ */
+:root[data-theme='dark'] {
+  --background: var(--d-background);
+  --foreground: var(--d-foreground);
+  --card: var(--d-card);
+  --card-foreground: var(--d-foreground);
+  --popover: var(--d-popover);
+  --popover-foreground: var(--d-foreground);
+  --secondary: var(--d-secondary);
+  --secondary-foreground: var(--d-foreground);
+  --muted: var(--d-secondary);
+  --muted-foreground: var(--d-muted-foreground);
+  --accent: var(--d-secondary);
+  --accent-foreground: var(--d-foreground);
+  --border: var(--d-border);
+  --input: var(--d-border);
+  --sidebar: var(--d-sidebar);
+  --sidebar-foreground: var(--d-foreground);
+  --sidebar-primary: var(--d-sidebar-primary);
+  --sidebar-primary-foreground: var(--d-sidebar-primary-foreground);
+  --sidebar-accent: var(--d-secondary);
+  --sidebar-accent-foreground: var(--d-foreground);
+  --sidebar-border: var(--d-border);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --background: var(--d-background);
+    --foreground: var(--d-foreground);
+    --card: var(--d-card);
+    --card-foreground: var(--d-foreground);
+    --popover: var(--d-popover);
+    --popover-foreground: var(--d-foreground);
+    --secondary: var(--d-secondary);
+    --secondary-foreground: var(--d-foreground);
+    --muted: var(--d-secondary);
+    --muted-foreground: var(--d-muted-foreground);
+    --accent: var(--d-secondary);
+    --accent-foreground: var(--d-foreground);
+    --border: var(--d-border);
+    --input: var(--d-border);
+    --sidebar: var(--d-sidebar);
+    --sidebar-foreground: var(--d-foreground);
+    --sidebar-primary: var(--d-sidebar-primary);
+    --sidebar-primary-foreground: var(--d-sidebar-primary-foreground);
+    --sidebar-accent: var(--d-secondary);
+    --sidebar-accent-foreground: var(--d-foreground);
+    --sidebar-border: var(--d-border);
+  }
+}
+
+@layer base {
+  :root {
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+
+  /* Mobile touch optimization */
+  button, a, [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/40 dark:bg-white/5 backdrop-blur-3xl border border-white/40 dark:border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+  }
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 9999px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 8px 24px rgba(0, 0, 0, 0.06);
+    will-change: backdrop-filter;
+    transform: translateZ(0);
+  }
+  @media (prefers-color-scheme: dark) {
+    .glass-pill {
+      background: rgba(26, 26, 26, 0.75);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+  }
+  @media (max-width: 768px) {
+    .glass-pill {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+  }
+}
+
+/* Orange glow around search bar — soft ambient blur, no rotation */
+.search-glow {
+  position: relative;
+  border-radius: 9999px;
+}
+
+.search-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  background: #E8783A;
+  opacity: 0.15;
+  filter: blur(1px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.search-glow::after {
+  content: "";
+  position: absolute;
+  inset: -50px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(232,120,58,0.25) 0%, rgba(232,120,58,0.15) 25%, rgba(232,120,58,0.06) 50%, rgba(232,120,58,0.02) 70%, transparent 85%);
+  z-index: -2;
+  pointer-events: none;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+/* Mobile fixes */
+html, body {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent iOS zoom on input focus */
+input, textarea, select {
+  font-size: 16px !important;
+}
+
+/* Fix mobile viewport */
+@supports (height: 100dvh) {
+  .h-screen { height: 100dvh !important; }
+}

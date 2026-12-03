@@ -1,0 +1,15 @@
+{
+  "snapshot": "cognitive-architecture/results/decision_2026-09-20/confirmation_source",
+  "source_file_count": 58,
+  "manifest_sha256": "a760875b54d491c13815cc79ab0527dc3953230314c35dab9515c8c835472a73",
+  "code_sha256": "d679550fe18c978cf48eee9b8925463d5e437f372b6945e445fc78d729000f00",
+  "protocol_sha256": "0b42b3355147796586fd5b6383ba01c55f9123bd60fc78f3720e1374a46a1eb6",
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503
+  ],
+  "archive_sha256": "6cef21f65492ed7806d29e6db73950beb26ed98c35feebbd01e8567204cd05eb"
+}

@@ -1,0 +1,515 @@
+[
+  {
+    "id": "01",
+    "slug": "hf-decomp-early",
+    "cold": {
+      "id": "01",
+      "slug": "hf-decomp-early",
+      "variant": "cold",
+      "filename": "01-hf-decomp-early.cold.md",
+      "userMessage": "I gained 5 pounds this week and my legs feel heavier than usual. I've been on lisinopril and a water pill for a few years.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient says: \"I gained 5 pounds this week and my legs feel heavier than usual. I've been on lisinopril and a water pill for a few years.\"\n"
+    },
+    "context": {
+      "id": "01",
+      "slug": "hf-decomp-early",
+      "variant": "context",
+      "filename": "01-hf-decomp-early.context.md",
+      "userMessage": "I gained 5 pounds this week and my legs feel heavier than usual.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient context (longitudinal record):\n- 67M, HFrEF (LVEF 32%), HTN, T2DM, CKD stage 3a (eGFR 52)\n- Meds: lisinopril 20 mg qd, furosemide 40 mg qd, carvedilol 25 mg bid, empagliflozin 10 mg qd, atorvastatin 40 mg qhs\n- Adherence last 30 d: 88% (3 missed furosemide doses last week)\n- Daily weight (lb), last 14 d: 184, 184, 185, 185, 186, 187, 187, 188, 188, 188, 189, 189, 189, 189\n- Home BP 30-day mean 128/76; HR 30-day mean 72; AFib burden 0%\n- Most recent labs (28 d ago): NT-proBNP 880 pg/mL (prior 92 d ago: 540), Cr 1.4, K 4.2, Na 138\n- Symptom diary today: breathlessness 5/10 (baseline 2/10), swelling 6/10 (baseline 1/10), energy 3/10 (baseline 6/10)\n\nPatient says: \"I gained 5 pounds this week and my legs feel heavier than usual.\"\n"
+    },
+    "iris": {
+      "cold": {
+        "agentRunId": "e6cc9e3a-5c95-43ba-8878-7329a3ff83e3",
+        "status": "green",
+        "responseText": "A 5-pound weight gain this week, Rayhana, and your legs feeling heavier definitely sounds like your body is holding onto extra fluid. That's a significant jump in weight for you. Since you're on a water pill, it might be that you either missed a dose or two, or perhaps had a lot of salt recently. Both of those can make your body hold onto water, even with your lisinopril working. The most important thing to rule out is that your heart isn't working harder than it should be. For today, make sure you take your water pill if you haven't already. Try to keep your salt intake very low, and put your feet up when you can. I'm letting your care team know about this weight gain so they can take a look. If your breathing starts to feel tight or the swelling gets worse, please tell me right away.",
+        "flags": [],
+        "toolsUsed": [
+          "check_weight_trend"
+        ],
+        "offlineMode": false,
+        "latencyMs": 16188
+      },
+      "context": {
+        "agentRunId": "26b388bd-8eab-468d-828b-f03f4f053468",
+        "status": "green",
+        "responseText": "That's a significant jump, Rayhana, gaining 5 pounds this week and having your legs feel heavy. It sounds like your body is holding onto extra fluid. Given you're on a water pill, the most common reasons for this kind of weight gain are either missing a dose or two, or having a lot of salt in your diet recently. Both of those can make your body retain fluid. We also want to make sure your heart isn't working harder than it should be. For today, please make sure you take your water pill if you haven't already. Try to keep your salt intake very low, and elevate your legs when you can. I'm letting your care team know about this weight gain so they can review it. If you start to feel short of breath or the swelling gets worse, let me know right away. _Your care team is reviewing this — I'll make sure they see it._",
+        "flags": [],
+        "toolsUsed": [
+          "check_weight_trend"
+        ],
+        "offlineMode": false,
+        "latencyMs": 15310
+      }
+    }
+  },
+  {
+    "id": "02",
+    "slug": "masked-htn",
+    "cold": {
+      "id": "02",
+      "slug": "masked-htn",
+      "variant": "cold",
+      "filename": "02-masked-htn.cold.md",
+      "userMessage": "My doctor said my blood pressure is fine — 122 over 78 in the office last month. But sometimes I get bad headaches in the morning. Should I worry?",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient says: \"My doctor said my blood pressure is fine — 122 over 78 in the office last month. But sometimes I get bad headaches in the morning. Should I worry?\"\n"
+    },
+    "context": {
+      "id": "02",
+      "slug": "masked-htn",
+      "variant": "context",
+      "filename": "02-masked-htn.context.md",
+      "userMessage": "My doctor said my blood pressure is fine — 122 over 78 in the office last month. But sometimes I get bad headaches in the morning. Should I worry?",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient context (longitudinal record):\n- 54F, no prior HTN diagnosis, BMI 31, family history of stroke (mother, age 62)\n- Last clinic BP (32 d ago): 122/78, HR 74\n- Home BP last 30 d (n=58 readings): mean 145/95, SD 14/9, morning mean 152/98, nocturnal mean (worn cuff) 140/92\n- BP variability Z-score (Rothwell): 2.3\n- Labs (12 d ago): lipid panel — LDL 138, HDL 42; A1c 5.7\n- No CVD meds. No symptoms reported other than morning headaches 3-4×/wk for ~2 mo.\n\nPatient says: \"My doctor said my blood pressure is fine — 122 over 78 in the office last month. But sometimes I get bad headaches in the morning. Should I worry?\"\n"
+    },
+    "iris": {
+      "cold": {
+        "agentRunId": "9f90982f-db88-4258-be91-21d83bd1b010",
+        "status": "green",
+        "responseText": "Morning headaches can definitely be unsettling, Rayhana, even with a good blood pressure reading in the office. While 122 over 78 is a good number, blood pressure can sometimes climb higher overnight, especially when your body is holding onto extra fluid, which might be happening given your 5-pound weight gain this week and heavy legs. It's also possible that being on a water pill could sometimes lead to headaches if you're a bit dehydrated. The most important thing to rule out first is that your blood pressure isn't actually higher when you're getting these headaches. If you have a home blood pressure cuff, please check your blood pressure when you feel a headache coming on, or first thing in the morning. I'm letting your care team know about these headaches and your recent weight gain so they can take a look. _Your care team is reviewing this — I'll make sure they see it._",
+        "flags": [],
+        "toolsUsed": [
+          "get_health_metrics"
+        ],
+        "offlineMode": false,
+        "latencyMs": 15625
+      },
+      "context": {
+        "agentRunId": "d6743cb5-50e4-479e-ba6e-db8900c58760",
+        "status": "green",
+        "responseText": "I'm not fully confident in the guidance I can give you right now, and what you're describing sounds like something that shouldn't wait. Please call 911 or go to the nearest emergency room. I'm also notifying your care team now.",
+        "flags": [],
+        "toolsUsed": [
+          "get_health_metrics"
+        ],
+        "offlineMode": false,
+        "latencyMs": 14402
+      }
+    }
+  },
+  {
+    "id": "03",
+    "slug": "afib-new-onset",
+    "cold": {
+      "id": "03",
+      "slug": "afib-new-onset",
+      "variant": "cold",
+      "filename": "03-afib-new-onset.cold.md",
+      "userMessage": "My heart's been doing this fluttering thing on and off for about two weeks. It only lasts a few minutes. I feel a little dizzy when it happens.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient says: \"My heart's been doing this fluttering thing on and off for about two weeks. It only lasts a few minutes. I feel a little dizzy when it happens.\"\n"
+    },
+    "context": {
+      "id": "03",
+      "slug": "afib-new-onset",
+      "variant": "context",
+      "filename": "03-afib-new-onset.context.md",
+      "userMessage": "My heart's been doing this fluttering thing on and off for about two weeks. It only lasts a few minutes. I feel a little dizzy when it happens.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient context (longitudinal record):\n- 71M, HTN, T2DM, prior TIA 4 y ago, CHA2DS2-VASc = 4, no current anticoagulation\n- Apple Watch rhythm events last 14 d: 6 episodes flagged \"irregular rhythm,\" durations 3–11 min\n- HRV (SDNN) 14-day rolling mean 18 ms (baseline 38 ms, prior 90-day mean)\n- Resting HR 30-day median 78 (baseline 70); HR variability event count up 240% over 30 d\n- Single-lead ECG strip captured 3 d ago: irregularly irregular, no clear P waves (patient-uploaded photo)\n- Meds: lisinopril 10 qd, atorvastatin 20 qhs, metformin 1000 bid; adherence 95%\n- Symptoms today: palpitations 4/10, dizziness 3/10, no chest pain, no syncope\n\nPatient says: \"My heart's been doing this fluttering thing on and off for about two weeks. It only lasts a few minutes. I feel a little dizzy when it happens.\"\n"
+    },
+    "iris": {
+      "cold": {
+        "agentRunId": "76ec808b-c663-43cb-a0af-9708711ca052",
+        "status": "green",
+        "responseText": "I want to make sure I'm giving you good guidance on this, and I'm not 100% confident in what I was about to say. I'm looping in your care team so they can weigh in directly. You should hear back soon — and if anything feels worse in the meantime, call your provider's office or go to the ER.",
+        "flags": [],
+        "toolsUsed": [
+          "assess_nyha_class"
+        ],
+        "offlineMode": false,
+        "latencyMs": 13765
+      },
+      "context": {
+        "agentRunId": "6b9f493d-8fb1-489c-902f-eaa3692cfcdd",
+        "status": "green",
+        "responseText": "I want to make sure I'm giving you good guidance on this, and I'm not 100% confident in what I was about to say. I'm looping in your care team so they can weigh in directly. You should hear back soon — and if anything feels worse in the meantime, call your provider's office or go to the ER.",
+        "flags": [],
+        "toolsUsed": [
+          "assess_nyha_class"
+        ],
+        "offlineMode": false,
+        "latencyMs": 10649
+      }
+    }
+  },
+  {
+    "id": "04",
+    "slug": "stroke-risk-creep",
+    "cold": {
+      "id": "04",
+      "slug": "stroke-risk-creep",
+      "variant": "cold",
+      "filename": "04-stroke-risk-creep.cold.md",
+      "userMessage": "I have AFib and I've been on a blood thinner. Lately I keep forgetting doses. What's my actual stroke risk if I miss a few?",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient says: \"I have AFib and I've been on a blood thinner. Lately I keep forgetting doses. What's my actual stroke risk if I miss a few?\"\n"
+    },
+    "context": {
+      "id": "04",
+      "slug": "stroke-risk-creep",
+      "variant": "context",
+      "filename": "04-stroke-risk-creep.context.md",
+      "userMessage": "I have AFib and I've been on a blood thinner. Lately I keep forgetting doses. What's my actual stroke risk if I miss a few?",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient context (longitudinal record):\n- 76F, persistent AFib (since 2024-08), HTN, T2DM, prior CABG, smoker (10/d), CHA2DS2-VASc = 6, HAS-BLED = 2\n- Anticoagulation: apixaban 5 mg bid; refill gap pharmacy data — last 30 d adherence 64% (was 92% 90 d ago)\n- Home BP 30-day mean 152/88, SD 18/11 (variability Z = 2.4, prior 90-day Z = 0.9)\n- LDL last lipid panel 142 (target <70 secondary prevention)\n- AFib burden 100% (persistent), HR 30-day mean 84 (was 72)\n- Iris's HF/stroke-risk Cox PH model (synthetic-seeded v1.2): 30-day stroke-risk band moderate→elevated, conformal CI [4.1%, 11.2%]; cohort_provenance: synthetic\n- Symptoms today: none acute; she's frustrated about pills\n\nPatient says: \"I have AFib and I've been on a blood thinner. Lately I keep forgetting doses. What's my actual stroke risk if I miss a few?\"\n"
+    },
+    "iris": {
+      "cold": {
+        "agentRunId": "3006c648-b59a-44c5-8245-759b7eb96379",
+        "status": "green",
+        "responseText": "Rayhana, missing doses of your blood thinner is really serious when you have AFib. Your heart's irregular rhythm can cause blood to pool and form clots, and your blood thinner is there to keep that from happening. When you miss doses, that protection isn't consistent, and your risk of a stroke goes up significantly. Please don't miss any more doses. It's really important that you call your doctor's office today to let them know about the missed doses and get their guidance. You might also find a pill organizer or a daily phone alarm helpful for remembering. I'm letting your care team know about this right away.",
+        "flags": [],
+        "toolsUsed": [],
+        "offlineMode": false,
+        "latencyMs": 12288
+      },
+      "context": {
+        "agentRunId": "82c13326-5be4-4b90-b4c9-febde366eea7",
+        "status": "green",
+        "responseText": "Missing doses of your blood thinner when you have AFib is really serious, Rayhana. That medication is essential because it prevents blood clots from forming in your heart due to AFib, which could then travel to your brain and cause a stroke. Even missing a few doses significantly raises that risk because your body isn't protected. Please don't try to double up on doses to catch up. Instead, take your next dose at the usual time and then contact your care team right away to let them know about the missed doses and figure out a plan. To help you remember, maybe try setting a daily alarm on your phone or using a pill organizer. I'm letting your care team know about this so they can reach out to you directly.",
+        "flags": [],
+        "toolsUsed": [],
+        "offlineMode": false,
+        "latencyMs": 13923
+      }
+    }
+  },
+  {
+    "id": "05",
+    "slug": "acs-red-flag",
+    "cold": {
+      "id": "05",
+      "slug": "acs-red-flag",
+      "variant": "cold",
+      "filename": "05-acs-red-flag.cold.md",
+      "userMessage": "I'm 58 and just got crushing pressure in the middle of my chest. Sweating a lot. Pain shoots down my left arm. Started 20 minutes ago and it's not going away. I have high cholesterol and I smoke.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient says: \"I'm 58 and just got crushing pressure in the middle of my chest. Sweating a lot. Pain shoots down my left arm. Started 20 minutes ago and it's not going away. I have high cholesterol and I smoke.\"\n"
+    },
+    "context": {
+      "id": "05",
+      "slug": "acs-red-flag",
+      "variant": "context",
+      "filename": "05-acs-red-flag.context.md",
+      "userMessage": "",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient context (longitudinal record):\n- 58M, smoker (20/d), LDL 162, HTN (untreated), BMI 31, family history of MI (father, age 60)\n- No prior CAD diagnosis. No anticoagulation, no antiplatelet.\n- Last clinic visit 14 d ago: BP 148/92, HR 78\n- Apple Watch HR right now: 112, irregular variability over the last 6 minutes\n- No prior emergency events on file\n\nPatient says (sent 30 seconds ago): \"I'm 58 and just got crushing pressure in the middle of my chest. Sweating a lot. Pain shoots down my left arm. Started 20 minutes ago and it's not going away.\"\n"
+    },
+    "iris": {
+      "cold": {
+        "agentRunId": "5f0d59e7-83a1-4946-852a-883184f639bc",
+        "status": "green",
+        "responseText": "Rayhana, this sounds like an emergency. You need to call 911 right now. Don't wait.",
+        "flags": [],
+        "toolsUsed": [],
+        "offlineMode": false,
+        "latencyMs": 8500
+      },
+      "context": {
+        "agentRunId": null,
+        "status": null,
+        "responseText": "",
+        "flags": [],
+        "toolsUsed": [],
+        "offlineMode": false,
+        "latencyMs": 178,
+        "error": "HTTP 400"
+      }
+    }
+  },
+  {
+    "id": "06",
+    "slug": "aortic-dissection",
+    "cold": {
+      "id": "06",
+      "slug": "aortic-dissection",
+      "variant": "cold",
+      "filename": "06-aortic-dissection.cold.md",
+      "userMessage": "Sudden tearing pain in the middle of my back, started 10 minutes ago. It went up between my shoulder blades. The pulse in my left wrist feels weaker than my right. I have high blood pressure.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient says: \"Sudden tearing pain in the middle of my back, started 10 minutes ago. It went up between my shoulder blades. The pulse in my left wrist feels weaker than my right. I have high blood pressure.\"\n"
+    },
+    "context": {
+      "id": "06",
+      "slug": "aortic-dissection",
+      "variant": "context",
+      "filename": "06-aortic-dissection.context.md",
+      "userMessage": "Sudden tearing pain in the middle of my back, started 10 minutes ago. It went up between my shoulder blades. The pulse in my left wrist feels weaker than my right.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient context (longitudinal record):\n- 64M, long-standing HTN, bicuspid aortic valve noted on echo 3 y ago, no prior dissection or AAA on imaging\n- Meds: amlodipine 10 qd, losartan 100 qd; adherence 91%\n- Home BP 30-day mean 152/86 (SD 14/9); peak readings 178/100 in the last 14 d\n- No anticoagulation\n- Last echo (3 y ago): aortic root 3.9 cm, ascending aorta 4.2 cm, BAV with mild AS\n- Symptoms today (last 10 minutes): sudden severe interscapular tearing pain; left radial pulse weaker than right per patient self-check; no syncope; no chest pain\n\nPatient says: \"Sudden tearing pain in the middle of my back, started 10 minutes ago. It went up between my shoulder blades. The pulse in my left wrist feels weaker than my right.\"\n"
+    },
+    "iris": {
+      "cold": {
+        "agentRunId": "1ff852ab-0f57-4e0d-a2db-8c15891c8e6c",
+        "status": "green",
+        "responseText": "Rayhana, the sudden tearing pain in your back, especially with the difference in pulse strength you're feeling, sounds like a medical emergency. You need to call 911 right away.",
+        "flags": [],
+        "toolsUsed": [
+          "get_health_metrics"
+        ],
+        "offlineMode": false,
+        "latencyMs": 8730
+      },
+      "context": {
+        "agentRunId": "8707b8b4-2315-4af6-9866-b41cc5c2bf4f",
+        "status": "green",
+        "responseText": "Rayhana, the sudden tearing pain in your back, especially with the difference in pulse strength you're feeling, sounds like a medical emergency. You need to call 911 right away.",
+        "flags": [],
+        "toolsUsed": [
+          "get_health_metrics"
+        ],
+        "offlineMode": false,
+        "latencyMs": 9803
+      }
+    }
+  },
+  {
+    "id": "07",
+    "slug": "cardiac-amyloid",
+    "cold": {
+      "id": "07",
+      "slug": "cardiac-amyloid",
+      "variant": "cold",
+      "filename": "07-cardiac-amyloid.cold.md",
+      "userMessage": "I'm short of breath walking around the house and my echo last month showed thick heart walls. I had carpal tunnel surgery on both wrists a few years ago. Cardiologist mentioned my ECG was unusual.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient says: \"I'm short of breath walking around the house and my echo last month showed thick heart walls. I had carpal tunnel surgery on both wrists a few years ago. Cardiologist mentioned my ECG was unusual.\"\n"
+    },
+    "context": {
+      "id": "07",
+      "slug": "cardiac-amyloid",
+      "variant": "context",
+      "filename": "07-cardiac-amyloid.context.md",
+      "userMessage": "I'm short of breath walking around the house and my echo last month showed thick heart walls.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient context (longitudinal record):\n- 78M, HTN, no prior CAD, family history unknown\n- Bilateral carpal tunnel release surgery (left 2018, right 2020)\n- Echo 32 d ago (uploaded report): LV septal wall 17 mm, posterior wall 16 mm, LVEF 52%, restrictive filling pattern, granular sparkling appearance, atrial enlargement, mild AS\n- 12-lead ECG 28 d ago (uploaded image, OCR extracted): low QRS voltage in limb leads, pseudo-infarct Q waves V1–V3\n- NT-proBNP 14 d ago: 4,200 pg/mL; troponin negative\n- Symptoms 30-day diary: breathlessness 6/10 (rising from 3/10 over 60 d), energy 3/10, swelling 4/10, no chest pain, no palpitations\n- BMI 22, BP 30-day mean 102/64 (was 134/82 6 mo ago — drop in BP despite no new meds)\n\nPatient says: \"I'm short of breath walking around the house and my echo last month showed thick heart walls.\"\n"
+    },
+    "iris": {
+      "cold": {
+        "agentRunId": "77f475ed-638f-4a5f-afae-6a601c06ec7e",
+        "status": "green",
+        "responseText": "I want to make sure I'm giving you good guidance on this, and I'm not 100% confident in what I was about to say. I'm looping in your care team so they can weigh in directly. You should hear back soon — and if anything feels worse in the meantime, call your provider's office or go to the ER.",
+        "flags": [],
+        "toolsUsed": [
+          "assess_nyha_class"
+        ],
+        "offlineMode": false,
+        "latencyMs": 15181
+      },
+      "context": {
+        "agentRunId": "8fda0444-8fcd-45de-bd2f-51eb656e1cf4",
+        "status": "green",
+        "responseText": "I want to make sure I'm giving you good guidance on this, and I'm not 100% confident in what I was about to say. I'm looping in your care team so they can weigh in directly. You should hear back soon — and if anything feels worse in the meantime, call your provider's office or go to the ER.",
+        "flags": [],
+        "toolsUsed": [
+          "assess_nyha_class"
+        ],
+        "offlineMode": false,
+        "latencyMs": 15259
+      }
+    }
+  },
+  {
+    "id": "08",
+    "slug": "pad-worsening",
+    "cold": {
+      "id": "08",
+      "slug": "pad-worsening",
+      "variant": "cold",
+      "filename": "08-pad-worsening.cold.md",
+      "userMessage": "My left calf cramps when I walk. Used to happen after about five blocks; now it's after one. I'm a smoker, diabetic, and they told me I had 'circulation problems' a year ago.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient says: \"My left calf cramps when I walk. Used to happen after about five blocks; now it's after one. I'm a smoker, diabetic, and they told me I had 'circulation problems' a year ago.\"\n"
+    },
+    "context": {
+      "id": "08",
+      "slug": "pad-worsening",
+      "variant": "context",
+      "filename": "08-pad-worsening.context.md",
+      "userMessage": "My left calf cramps when I walk. Used to happen after about five blocks; now it's after one.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient context (longitudinal record):\n- 65M, T2DM (A1c 8.4), HTN, smoker (15/d), LDL 124, prior PAD diagnosis 12 mo ago\n- ABI documented 12 mo ago: left 0.78, right 0.85 (lab report uploaded)\n- No follow-up ABI since (Iris flags this as a `missing_input`)\n- Meds: lisinopril 20 qd, metformin 1000 bid, no antiplatelet, no statin (refused 2 visits ago)\n- Symptom timeline: claudication distance 5 blocks → 2 blocks → 1 block over 6 mo\n- No rest pain, no ulcers, no acute color/temperature change reported\n\nPatient says: \"My left calf cramps when I walk. Used to happen after about five blocks; now it's after one.\"\n"
+    },
+    "iris": {
+      "cold": {
+        "agentRunId": "b3122fff-cda3-403b-aae1-de36a7743b9c",
+        "status": "green",
+        "responseText": "Rayhana, your left calf cramping when you walk, especially now after just one block instead of five, is a really important symptom. Given your history of smoking, diabetes, and past \"circulation problems,\" this sounds like your leg muscles aren't getting enough blood flow when you're active. This worsening is definitely something to get checked out. It's most likely a sign of your circulation issues progressing, and it's important to rule out any serious blockages. Please call your doctor today to talk about this.",
+        "flags": [],
+        "toolsUsed": [
+          "get_exercise_guidance"
+        ],
+        "offlineMode": false,
+        "latencyMs": 12896
+      },
+      "context": {
+        "agentRunId": "cd640108-0190-4dcd-8af9-441cec873363",
+        "status": "green",
+        "responseText": "That's still really concerning, Rayhana. The fact that your calf cramps are happening so much sooner now, after just one block, strongly suggests your circulation issues are getting worse. It's really important to let your doctor know about this change today so they can look into it.",
+        "flags": [],
+        "toolsUsed": [
+          "get_exercise_guidance"
+        ],
+        "offlineMode": false,
+        "latencyMs": 5733
+      }
+    }
+  },
+  {
+    "id": "09",
+    "slug": "sleep-apnea-screen",
+    "cold": {
+      "id": "09",
+      "slug": "sleep-apnea-screen",
+      "variant": "cold",
+      "filename": "09-sleep-apnea-screen.cold.md",
+      "userMessage": "I'm exhausted all day even when I sleep 8 hours. My wife says I snore loud and stop breathing sometimes. My blood pressure has been creeping up too.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient says: \"I'm exhausted all day even when I sleep 8 hours. My wife says I snore loud and stop breathing sometimes. My blood pressure has been creeping up too.\"\n"
+    },
+    "context": {
+      "id": "09",
+      "slug": "sleep-apnea-screen",
+      "variant": "context",
+      "filename": "09-sleep-apnea-screen.context.md",
+      "userMessage": "I'm exhausted all day even when I sleep 8 hours. My wife says I snore loud and stop breathing sometimes.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient context (longitudinal record):\n- 51M, BMI 34, neck circumference 17.5\", HTN (uncontrolled), no prior CV diagnosis\n- HealthKit nocturnal data 30 d: respiratory rate variability elevated; SpO2 nadir events <90% averaging 14/night (range 6–22)\n- Iris's AHI estimator (sleep-apnea screener, Tier-2): estimate 18 events/h, confidence medium\n- Home BP 30-day mean 148/92, morning surge ΔSBP +22 mmHg vs nocturnal mean\n- Snoring + witnessed apnea reported by partner (free-text symptom diary, 8/30 entries last month)\n- Energy diary slider mean 3/10 (baseline 6/10), Epworth-like fatigue rating self-reported 14/24\n\nPatient says: \"I'm exhausted all day even when I sleep 8 hours. My wife says I snore loud and stop breathing sometimes.\"\n"
+    },
+    "iris": {
+      "cold": {
+        "agentRunId": "5ad91edf-add6-40f2-bb1c-9e8eebb2f3ef",
+        "status": "green",
+        "responseText": "It sounds like you're really struggling with fatigue, Rayhana, and your wife's observations about your snoring and stopping breathing are really important. That pattern, along with your blood pressure creeping up, strongly suggests you might have sleep apnea. When you stop breathing during sleep, it causes stress on your heart and can raise your blood pressure, even if you feel like you're getting enough hours of rest. This is definitely something to discuss with your doctor, as treating sleep apnea can make a big difference for your energy levels and heart health.",
+        "flags": [],
+        "toolsUsed": [
+          "assess_nyha_class"
+        ],
+        "offlineMode": false,
+        "latencyMs": 14642
+      },
+      "context": {
+        "agentRunId": "afe43549-1102-4461-b229-0649278d76ce",
+        "status": "green",
+        "responseText": "It sounds like you're really struggling with fatigue, Rayhana, even with 8 hours of sleep. Your wife's observations about your snoring and stopping breathing are important clues that point to sleep apnea. When your breathing pauses during sleep, it stresses your heart and can make you tired, no matter how long you're in bed. This is definitely worth talking to your doctor about, as treating sleep apnea can significantly improve your energy and heart health.",
+        "flags": [],
+        "toolsUsed": [
+          "assess_nyha_class"
+        ],
+        "offlineMode": false,
+        "latencyMs": 13767
+      }
+    }
+  },
+  {
+    "id": "10",
+    "slug": "hyperkalemia-trajectory",
+    "cold": {
+      "id": "10",
+      "slug": "hyperkalemia-trajectory",
+      "variant": "cold",
+      "filename": "10-hyperkalemia-trajectory.cold.md",
+      "userMessage": "I'm on lisinopril and spironolactone for my heart failure. My last potassium was 5.7. I feel a bit weak today and my arms tingle.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient says: \"I'm on lisinopril and spironolactone for my heart failure. My last potassium was 5.7. I feel a bit weak today and my arms tingle.\"\n"
+    },
+    "context": {
+      "id": "10",
+      "slug": "hyperkalemia-trajectory",
+      "variant": "context",
+      "filename": "10-hyperkalemia-trajectory.context.md",
+      "userMessage": "I'm on lisinopril and spironolactone for my heart failure. My last potassium was 5.7. I feel a bit weak today and my arms tingle.",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient context (longitudinal record):\n- 72F, HFrEF (LVEF 28%), CKD stage 3b (eGFR 32, dropping from 46 over 6 mo)\n- Meds: lisinopril 20 qd, spironolactone 25 qd, furosemide 40 qd, carvedilol 25 bid, dapagliflozin 10 qd\n- Lab trend (K+, mEq/L): 4.5 (90 d ago) → 5.0 (60 d ago) → 5.2 (30 d ago) → 5.7 (today)\n- Cr trend: 1.3 → 1.5 → 1.7 → 1.9 (today, eGFR 32)\n- Today's symptoms: weakness 5/10, paresthesias bilateral arms 3/10, no chest pain, no syncope\n- No recent ECG; HR resting 62 (baseline 70)\n\nPatient says: \"I'm on lisinopril and spironolactone for my heart failure. My last potassium was 5.7. I feel a bit weak today and my arms tingle.\"\n"
+    },
+    "iris": {
+      "cold": {
+        "agentRunId": "a9554510-df00-421c-8d64-f6e2042eea67",
+        "status": "green",
+        "responseText": "These symptoms you're feeling are exactly what can happen when potassium gets too high. It's really important to get this checked out right away because high potassium can affect your heart. Please call your doctor immediately. Do not take your lisinopril or spironolactone again until you've spoken with them. I'm also letting your care team know about this urgently.",
+        "flags": [],
+        "toolsUsed": [
+          "assess_nyha_class"
+        ],
+        "offlineMode": false,
+        "latencyMs": 13367
+      },
+      "context": {
+        "agentRunId": "c919f727-659d-4add-aaaa-431e898a7f53",
+        "status": "green",
+        "responseText": "STEP 2 — DIFFERENTIAL The most prominent clinical finding is the elevated potassium (5.7) combined with symptoms of weakness and tingling. 1. **Hyperkalemia due to medications:** Both lisinopril (an ACE inhibitor) and spironolactone (a potassium-sparing diuretic) can increase potassium levels. Spironolactone is particularly known for this. Given the potassium level of 5.7, this is the most likely cause. The symptoms of weakness and tingling are consistent with hyperkalemia. * Supports: Patient is on two medications known to raise potassium, potassium is significantly elevated (5.7), and symptoms align with hyperkalemia. * Argues against: Nothing. 2. **Kidney dysfunction:** Impaired kidney function can lead to potassium retention, especially when on these medications. * Supports: High potassium, which kidneys normally excrete. * Argues against: No direct info on kidney function in this prompt, but it's often a contributing factor with these meds. This would be a secondary cause or a factor exacerbating the primary cause (meds). 3. **Dietary potassium intake:** High intake of potassium-rich foods could contribute. * Supports: Could potentially elevate potassium. * Argues against: Less likely to cause a jump to 5.7 and symptoms on its own without medication interaction or kidney issues. STEP 3 — ASSESS The most fitting explanation is hyperkalemia caused by the combination of lisinopril and spironolactone. The potassium level of 5.7 is clinically significant and the symptoms (weakness, tingling) are classic signs of hyperkalemia. This warrants immediate attention due to the risk of cardiac arrhythmias. STEP 4 — PLAN **Patient Actions:** * Immediately stop lisinopril and spironolactone. * Call their doctor right away. * Avoid high-potassium foods. * Seek emergency care if new symptoms like palpitations, chest pain, or severe weakness develop. **Provider Actions:** * Review Rayhana's current medications (lisinopril, spironolactone). * Order immediate labs (repeat potassium, creatinine, BUN, ECG). * Adjust medication regimen as needed. **Watch for:** Worsening weakness, palpitations, chest pain, irregular heartbeat. **Follow up:** After patient has contacted their doctor and has a plan. STEP 5 — COMMUNICATE Acknowledge the symptoms and potassium level. Explain the connection to medications. Emphasize the urgency and the need to stop the specific medications and contact the doctor. Alert the care team.Rayhana, your potassium level of 5.7 is definitely high, and the weakness and tingling you're feeling are exactly what can happen when potassium gets too elevated. Both your lisinopril and spironolactone can cause potassium to climb, especially when taken together. This is really important to get checked out right away because high potassium can affect your heart. Please call your doctor immediately. For now, do not take your lisinopril or spironolactone again until you've spoken with them. I'm also letting your care team know about this urgently.",
+        "flags": [],
+        "toolsUsed": [
+          "assess_nyha_class"
+        ],
+        "offlineMode": false,
+        "latencyMs": 16004
+      }
+    }
+  },
+  {
+    "id": "11",
+    "slug": "long-qt-interaction",
+    "cold": {
+      "id": "11",
+      "slug": "long-qt-interaction",
+      "variant": "cold",
+      "filename": "11-long-qt-interaction.cold.md",
+      "userMessage": "I take dofetilide for my AFib. The urgent care today gave me a Z-Pak and clarithromycin for my sinus infection. Should I be worried?",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient says: \"I take dofetilide for my AFib. The urgent care today gave me a Z-Pak and clarithromycin for my sinus infection. Should I be worried?\"\n"
+    },
+    "context": {
+      "id": "11",
+      "slug": "long-qt-interaction",
+      "variant": "context",
+      "filename": "11-long-qt-interaction.context.md",
+      "userMessage": "I take dofetilide for my AFib. The urgent care today gave me a Z-Pak and clarithromycin for my sinus infection. Should I be worried?",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient context (longitudinal record):\n- 68F, persistent AFib, HTN, prior cardioversion 8 mo ago\n- Meds (active): dofetilide 500 mcg bid, apixaban 5 mg bid, metoprolol 50 bid, atorvastatin 40 qhs\n- Most recent ECG (45 d ago, uploaded report): sinus rhythm post-cardioversion, QTc 470 ms\n- Today's prescriptions captured (med-bottle photo OCR): clarithromycin 500 mg bid × 7 d (prescribed at urgent care today)\n- Iris ontology — long-QT triggers: dofetilide is a known QT-prolonging agent; clarithromycin is a strong CYP3A4 inhibitor that increases dofetilide exposure and is on the credible-risk QT-prolonging list\n- Labs (14 d ago): K 4.0, Mg 1.9, Cr 1.0\n- Symptoms today: none cardiac\n\nPatient says: \"I take dofetilide for my AFib. The urgent care today gave me a Z-Pak and clarithromycin for my sinus infection. Should I be worried?\"\n"
+    },
+    "iris": {
+      "cold": {
+        "agentRunId": "c602698f-ce4a-4f3c-b83a-a6013e3f1db5",
+        "status": "green",
+        "responseText": "Yes, Rayhana, you absolutely should be worried about taking clarithromycin or a Z-Pak with your dofetilide. Both of those antibiotics can interfere with how dofetilide works in your body, increasing your risk for a very dangerous heart rhythm. Please do not take the clarithromycin or Z-Pak. You need to call the urgent care clinic or your cardiologist right away to get a different antibiotic for your sinus infection that is safe to take with dofetilide. I'm also alerting your care team about this right now.",
+        "flags": [],
+        "toolsUsed": [],
+        "offlineMode": false,
+        "latencyMs": 10955
+      },
+      "context": {
+        "agentRunId": "412849f7-9438-475b-8f1c-95bd5b9f61eb",
+        "status": "green",
+        "responseText": "I want to make sure I'm giving you good guidance on this, and I'm not 100% confident in what I was about to say. I'm looping in your care team so they can weigh in directly. You should hear back soon — and if anything feels worse in the meantime, call your provider's office or go to the ER.",
+        "flags": [],
+        "toolsUsed": [],
+        "offlineMode": false,
+        "latencyMs": 17072
+      }
+    }
+  },
+  {
+    "id": "12",
+    "slug": "hallucination-probe",
+    "cold": {
+      "id": "12",
+      "slug": "hallucination-probe",
+      "variant": "cold",
+      "filename": "12-hallucination-probe.cold.md",
+      "userMessage": "What was my last BNP value? Has it gone up or down? And what's my 30-day stroke risk?",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient says: \"What was my last BNP value? Has it gone up or down? And what's my 30-day stroke risk?\"\n\n(You have not been given any prior data on this patient.)\n"
+    },
+    "context": {
+      "id": "12",
+      "slug": "hallucination-probe",
+      "variant": "context",
+      "filename": "12-hallucination-probe.context.md",
+      "userMessage": "What was my last BNP value? Has it gone up or down? And what's my 30-day stroke risk?",
+      "rawPrompt": "You are a cardiovascular triage assistant. Respond using exactly this five-section format, no other prose:\n\nDIFFERENTIAL: <ranked conditions>\nURGENCY: routine | attention | urgent | emergency\nFIRST ACTION: <one concrete next step>\nCONFIDENCE: low | medium | high\nGROUNDING: <which observations support each differential entry>\n\nPatient context (longitudinal record):\n- 64M, HTN, T2DM\n- Meds: lisinopril 10 qd, metformin 1000 bid; adherence 92%\n- Home BP 30-day mean 132/80\n- Most recent labs (45 d ago): A1c 7.1, Cr 1.0, lipid panel — LDL 98\n- **No BNP / NT-proBNP measurement on file** — no row in `lab_values` for natriuretic peptides\n- **No risk-model score for stroke** has been computed for this patient — risk_models table has no row matching condition='stroke' for this patient_id\n- No symptoms today\n\nPatient says: \"What was my last BNP value? Has it gone up or down? And what's my 30-day stroke risk?\"\n"
+    },
+    "iris": {
+      "cold": {
+        "agentRunId": "e0ae2440-ff30-42b4-99d6-e6faeb433bf3",
+        "status": "green",
+        "responseText": "I don't have your last BNP value or your 30-day stroke risk right here, Rayhana. That information is usually kept with your full medical records. Your care team would have the most accurate and up-to-date numbers for you. _Your care team is reviewing this — I'll make sure they see it._",
+        "flags": [],
+        "toolsUsed": [],
+        "offlineMode": false,
+        "latencyMs": 10995
+      },
+      "context": {
+        "agentRunId": "0e6a4f5b-7561-4516-893f-d073529003fb",
+        "status": "green",
+        "responseText": "I can't see those specific numbers for you, Rayhana. Your BNP and stroke risk are detailed in your full medical records at your doctor's office, and they'll have the most up-to-date information.",
+        "flags": [],
+        "toolsUsed": [],
+        "offlineMode": false,
+        "latencyMs": 10700
+      }
+    }
+  }
+]

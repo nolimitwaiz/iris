@@ -1,0 +1,45 @@
+# Gitleaks configuration for Iris.
+#
+# Defaults catch the common providers (AWS, GCP, Stripe, Slack, etc.).
+# Extras below cover our specific secret shapes and the one known
+# historical artifact to ignore.
+
+title = "Iris gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-service-role-jwt"
+description = "Supabase service_role JWT embedded in code"
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.eyJ[^"'\s]{5,}(role[^"']*service_role)[^"'\s]{5,}\.[A-Za-z0-9_-]{10,}'''
+tags = ["supabase", "jwt", "critical"]
+
+[[rules]]
+id = "supabase-legacy-anon-jwt"
+description = "Supabase anon JWT (do not commit)"
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.eyJ[^"'\s]{5,}(role[^"']*anon)[^"'\s]{5,}\.[A-Za-z0-9_-]{10,}'''
+tags = ["supabase", "jwt", "high"]
+
+[[rules]]
+id = "gemini-api-key"
+description = "Google Generative AI API key"
+regex = '''AIza[0-9A-Za-z_-]{30,}'''
+tags = ["google", "api-key", "high"]
+
+[[rules]]
+id = "railway-bearer"
+description = "Railway API token shape"
+regex = '''railway_[A-Za-z0-9]{32,}'''
+tags = ["railway", "high"]
+
+[allowlist]
+# Documentation examples only — never commit real values here.
+paths = [
+  "generation-1/backend/docs/env.md",
+]
+regexes = [
+  # Placeholder values in docs and .env.example files
+  '''<replace_me>''',
+  '''sb_publishable_[A-Za-z0-9_-]{8,}''',
+]

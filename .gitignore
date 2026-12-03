@@ -1,0 +1,45 @@
+# dependencies
+node_modules/
+**/node_modules/
+.pnp
+.pnp.js
+
+# builds
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# environment — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# trained model binaries (retrain; see risk-service/models/README.md)
+*.pkl
+*.joblib
+
+# supabase local CLI state
+generation-1/supabase/.temp/
+
+# experiment outputs
+output/
+outputs/**/raw/
+*.log
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# session scratch

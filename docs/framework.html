@@ -1,0 +1,937 @@
+<meta charset="utf-8">
+<title>The Iris Framework</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single measured column; figures break full-width inside their own rails. */
+:root{
+  --bg:#f7f8fa; --surface:#fdfdfe; --surface-2:#eef1f5;
+  --ink:#10151b; --ink-2:#4a535e; --ink-3:#7b858f; --rule:#dfe4ea;
+  --accent:#2a78d6; --warn:#eb6834; --pass:#1baf7a; --fail:#e34948;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121619; --surface:#181d21; --surface-2:#1f262b;
+  --ink:#e9edf0; --ink-2:#a8b2bb; --ink-3:#78828c; --rule:#293036;
+  --accent:#3987e5; --warn:#d95926; --pass:#199e70; --fail:#e66767;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#121619; --surface:#181d21; --surface-2:#1f262b;
+  --ink:#e9edf0; --ink-2:#a8b2bb; --ink-3:#78828c; --rule:#293036;
+  --accent:#3987e5; --warn:#d95926; --pass:#199e70; --fail:#e66767;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.col{max-width:66ch}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.04;letter-spacing:-.018em}
+h2{font-size:clamp(1.5rem,3.4vw,2.05rem);line-height:1.14;letter-spacing:-.012em}
+h3{font-size:1.1rem;line-height:1.3;font-weight:600}
+p{margin:0}
+a{color:var(--accent)}
+.eyebrow{font-family:var(--mono);font-size:.69rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0}
+.lede{font-size:clamp(1.06rem,2.2vw,1.22rem);color:var(--ink-2);line-height:1.52}
+.small{font-size:.86rem;color:var(--ink-2)}
+.cap{font-family:var(--mono);font-size:.74rem;line-height:1.5;color:var(--ink-3)}
+.mono{font-family:var(--mono)}
+.num{font-variant-numeric:tabular-nums}
+section{padding-block:clamp(40px,6vw,76px);border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0}
+.stack{display:flex;flex-direction:column;gap:18px}
+.stack-sm{display:flex;flex-direction:column;gap:10px}
+
+/* masthead */
+.mast{padding-block:clamp(44px,8vw,92px) clamp(36px,5vw,56px)}
+.invariant{font-family:var(--display);font-style:italic;font-size:clamp(1.12rem,2.5vw,1.42rem);line-height:1.46;color:var(--ink);border-left:2px solid var(--accent);padding:2px 0 2px 20px;margin:0}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px 28px;font-family:var(--mono);font-size:.74rem;color:var(--ink-3);letter-spacing:.02em}
+
+/* figures */
+figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.fig-body{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:clamp(14px,2.4vw,26px);overflow-x:auto;min-width:0}
+svg{display:block;max-width:100%;height:auto}
+figcaption{font-family:var(--mono);font-size:.74rem;line-height:1.55;color:var(--ink-3);max-width:74ch}
+figcaption b{color:var(--ink-2);font-weight:500}
+
+/* data table */
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:400;white-space:nowrap}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto;min-width:0}
+details{border:1px solid var(--rule);border-radius:3px;background:var(--surface)}
+summary{cursor:pointer;padding:10px 14px;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+details[open] summary{border-bottom:1px solid var(--rule)}
+details .tw{padding:4px 14px 12px}
+
+/* grids */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(16px,2.4vw,30px)}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:20px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.card .tag{font-family:var(--mono);font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.stat{font-family:var(--mono);font-size:1.5rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink)}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;padding:2px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--ink-2);white-space:nowrap}
+.pill.ok{color:var(--pass);border-color:color-mix(in oklab,var(--pass) 42%,var(--rule))}
+.pill.no{color:var(--fail);border-color:color-mix(in oklab,var(--fail) 42%,var(--rule))}
+.dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+
+/* limits list */
+.lim{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:start}
+.lim .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding-top:5px;white-space:nowrap}
+.lim .k.d{color:var(--accent)}
+.lim .k.u{color:var(--warn)}
+ul.tight{margin:0;padding-left:1.1em}
+ul.tight li{margin-block:5px}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 5px;border-radius:2px}
+footer{border-top:1px solid var(--rule);padding-block:30px 46px;font-family:var(--mono);font-size:.73rem;color:var(--ink-3);line-height:1.7}
+@media (prefers-reduced-motion:no-preference){.fade{animation:f .7s ease both}@keyframes f{from{opacity:.001;transform:translateY(5px)}to{opacity:1;transform:none}}}
+</style>
+
+<div class="wrap">
+
+<header class="mast fade">
+  <p class="eyebrow">Iris &middot; consolidated reference &middot; 30 October 2026</p>
+  <h1>The&nbsp;Iris Framework</h1>
+  <div class="col stack" style="margin-top:22px">
+    <p class="lede">An agent that works for the patient, not the hospital. It handles the
+    paperwork side of being ill — bills, denials, prior authorisation, refills, records,
+    appointments — and it is built so that one specific lie is impossible to tell.</p>
+    <p class="invariant">Nothing is spoken or shown unless it resolves to a live ledger fact
+    with provenance, or to an action with a receipt — enforced at the moment of output,
+    identically for voice and screen, with or without a language model.</p>
+  </div>
+  <div class="meta-row" style="margin-top:26px">
+    <span>29 tools · gen 1</span><span>24 modules · gen 2</span><span>28 tests passing</span>
+    <span>5 seeds · 25,000 episodes</span><span>0 of 11,396,875 integrity checks failed</span>
+  </div>
+</header>
+
+<section class="stack">
+  <div class="col stack-sm">
+    <p class="eyebrow">What this repository is</p>
+    <h2>Four repositories, one project</h2>
+  </div>
+  <div class="col stack">
+    <p>Iris was spread across four GitHub repositories and six folders on one laptop, which
+    made it impossible to answer a simple question: what is Iris, and where is it? This
+    repository is the whole thing, in one place. Every past state is kept on an archive
+    branch, so nothing was thrown away to get here.</p>
+    <p class="small">There are two generations of the system, and telling them apart explains
+    most of the repository. They are not rival versions — the second was built because of what
+    the first one taught.</p>
+  </div>
+  <div class="two">
+    <div class="card">
+      <span class="tag">Generation one &middot; <code>generation-1/backend/</code> <code>generation-1/frontend/</code></span>
+      <h3>The clinical agent</h3>
+      <p class="small">A heart-failure agent for patients and their providers. A language model
+      plans and calls 29 tools against a Postgres database; a separate evaluator reviews what
+      it says before the patient sees it. Node, TypeScript, Gemini, Supabase, a Next.js app and
+      an iOS client.</p>
+      <p class="cap">Model-led. The model decides, then is checked.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Generation two &middot; <code>generation-2/</code></span>
+      <h3>The decision kernel</h3>
+      <p class="small">A rebuild with no dependencies that runs offline. State is primary and
+      language is a projection of it: a ledger of facts with provenance, a kernel that chooses
+      to act, ask or wait, actions that need receipts, and a claim checker on the output.</p>
+      <p class="cap">State-led. The model is optional and never in charge.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.d-box{fill:var(--surface-2);stroke:var(--rule);stroke-width:1}
+.d-gate{fill:var(--surface-2);stroke:var(--accent);stroke-width:1.5}
+.d-store{fill:var(--surface-2);stroke:var(--ink-3);stroke-width:1.5}
+.d-opt{fill:none;stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 3}
+.d-t{font-family:var(--body);font-size:14px;font-weight:500;fill:var(--ink)}
+.d-s{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.d-k{font-family:var(--mono);font-size:11px;font-weight:500;fill:var(--ink)}
+.d-l{font-family:var(--mono);font-size:10.5px;fill:var(--accent)}
+.d-n{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.d-w{stroke:var(--ink-3);stroke-width:1.3;fill:none}
+.d-wa{stroke:var(--accent);stroke-width:1.3;fill:none}
+.d-num{font-family:var(--mono);font-size:10px;fill:var(--ink-3)}
+</style>
+
+<section class="stack">
+  <div class="col stack-sm">
+    <p class="eyebrow">The framework</p>
+    <h2>Everything flows one way, and the last step is a gate</h2>
+    <p class="lede">Ten stages. A language model may help read messy text and hold a
+    conversation. It is never in charge of a number, a decision, or an action.</p>
+  </div>
+
+  <figure>
+    <div class="fig-body">
+      <svg viewBox="0 0 880 1055" width="880" role="img" aria-labelledby="fw-t fw-d">
+        <title id="fw-t">The Iris pipeline, ten stages from input to output</title>
+        <desc id="fw-d">Input passes a safety floor, is parsed into a ledger of facts,
+        matched to situations, and put to a decision kernel that chooses to act, ask one
+        question, or wait. Actions require receipts. Surfaces are generated from ledger ids
+        and every sentence passes a claim checker before output; sentences that do not
+        resolve to a fact or a receipt are rewritten or dropped.</desc>
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"/>
+          </marker>
+          <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+
+        <!-- 1 input -->
+        <rect class="d-box" x="230" y="24" width="340" height="50" rx="2"/>
+        <text class="d-num" x="240" y="40">01</text>
+        <text class="d-t" x="400" y="45" text-anchor="middle">Input</text>
+        <text class="d-s" x="400" y="62" text-anchor="middle">text &#183; voice &#183; photo or document &#183; a tap</text>
+        <path class="d-w" d="M400,74 L400,96" marker-end="url(#ar)"/>
+
+        <!-- 2 safety floor -->
+        <rect class="d-box" x="230" y="102" width="340" height="50" rx="2"/>
+        <text class="d-num" x="240" y="118">02</text>
+        <text class="d-t" x="400" y="123" text-anchor="middle">Safety floor</text>
+        <text class="d-s" x="400" y="140" text-anchor="middle">fixed public script, no deliberation</text>
+        <path class="d-w" d="M570,127 L594,127" marker-end="url(#ar)"/>
+        <text class="d-n" x="600" y="118">emergency</text>
+        <rect class="d-box" x="600" y="124" width="266" height="46" rx="2"/>
+        <text class="d-k" x="612" y="144">Call button</text>
+        <text class="d-s" x="612" y="159">Iris never dials &#8212; the person presses</text>
+        <path class="d-w" d="M400,152 L400,174" marker-end="url(#ar)"/>
+
+        <!-- 3 understand -->
+        <rect class="d-box" x="230" y="180" width="340" height="50" rx="2"/>
+        <text class="d-num" x="240" y="196">03</text>
+        <text class="d-t" x="400" y="201" text-anchor="middle">Understand</text>
+        <text class="d-s" x="400" y="218" text-anchor="middle">offline parser &#183; numbers, dates, money</text>
+        <path class="d-w" d="M570,205 L594,205" stroke-dasharray="4 3"/>
+        <rect class="d-opt" x="600" y="182" width="266" height="46" rx="2"/>
+        <text class="d-k" x="612" y="202">Language model &#8212; optional</text>
+        <text class="d-s" x="612" y="217">may add a number, never overwrite one</text>
+        <path class="d-w" d="M400,230 L400,252" marker-end="url(#ar)"/>
+
+        <!-- 4 ledger -->
+        <rect class="d-store" x="230" y="258" width="340" height="62" rx="2"/>
+        <text class="d-num" x="240" y="274">04</text>
+        <text class="d-t" x="400" y="284" text-anchor="middle">LEDGER</text>
+        <text class="d-s" x="400" y="302" text-anchor="middle">facts &#183; provenance &#183; time &#183; supersession</text>
+        <text class="d-s" x="400" y="315" text-anchor="middle">contradictions open, they do not resolve silently</text>
+        <path class="d-w" d="M400,320 L400,342" marker-end="url(#ar)"/>
+
+        <!-- 5 situations -->
+        <rect class="d-box" x="230" y="348" width="340" height="50" rx="2"/>
+        <text class="d-num" x="240" y="364">05</text>
+        <text class="d-t" x="400" y="369" text-anchor="middle">Situations</text>
+        <text class="d-s" x="400" y="386" text-anchor="middle">thirteen patient problems, as data</text>
+        <path class="d-w" d="M400,398 L400,420" marker-end="url(#ar)"/>
+
+        <!-- 6 kernel -->
+        <rect class="d-gate" x="230" y="426" width="340" height="68" rx="2"/>
+        <text class="d-num" x="240" y="442">06</text>
+        <text class="d-t" x="400" y="455" text-anchor="middle">DECISION KERNEL</text>
+        <text class="d-s" x="400" y="472" text-anchor="middle">act &#183; ask one question &#183; wait</text>
+        <text class="d-s" x="400" y="485" text-anchor="middle">stops when interval bounds certify the answer</text>
+
+        <!-- kernel: act down -->
+        <path class="d-wa" d="M400,494 L400,534" marker-end="url(#ara)"/>
+        <text class="d-l" x="408" y="518">act</text>
+        <!-- kernel: ask → surfaces (right channel) -->
+        <path class="d-wa" d="M570,445 L700,445 L700,790 L574,790" marker-end="url(#ara)"/>
+        <text class="d-l" x="708" y="441">ask one question</text>
+        <!-- kernel: wait → commitments (left channel) -->
+        <path class="d-wa" d="M230,475 L160,475 L160,721 L226,721" marker-end="url(#ara)"/>
+        <text class="d-l" x="120" y="469">wait</text>
+
+        <!-- 7 actions -->
+        <rect class="d-box" x="230" y="540" width="340" height="50" rx="2"/>
+        <text class="d-num" x="240" y="556">07</text>
+        <text class="d-t" x="400" y="561" text-anchor="middle">Actions</text>
+        <text class="d-s" x="400" y="578" text-anchor="middle">read &#183; draft &#183; local &#183; external</text>
+        <path class="d-w" d="M400,590 L400,612" marker-end="url(#ar)"/>
+
+        <!-- 8 receipt -->
+        <rect class="d-gate" x="230" y="618" width="340" height="50" rx="2"/>
+        <text class="d-num" x="240" y="634">08</text>
+        <text class="d-t" x="400" y="639" text-anchor="middle">Receipt required</text>
+        <text class="d-s" x="400" y="656" text-anchor="middle">with no receipt it is never &#8220;done&#8221;</text>
+        <path class="d-w" d="M400,668 L400,690" marker-end="url(#ar)"/>
+
+        <!-- 9 commitments -->
+        <rect class="d-box" x="230" y="696" width="340" height="50" rx="2"/>
+        <text class="d-num" x="240" y="712">09</text>
+        <text class="d-t" x="400" y="717" text-anchor="middle">Commitments</text>
+        <text class="d-s" x="400" y="734" text-anchor="middle">due times, checked against real deadlines</text>
+        <path class="d-w" d="M400,746 L400,768" marker-end="url(#ar)"/>
+
+        <!-- 10 surfaces -->
+        <rect class="d-box" x="230" y="774" width="340" height="50" rx="2"/>
+        <text class="d-num" x="240" y="790">10</text>
+        <text class="d-t" x="400" y="795" text-anchor="middle">Surfaces</text>
+        <text class="d-s" x="400" y="812" text-anchor="middle">generated from ledger ids, not prose</text>
+        <path class="d-w" d="M400,824 L400,846" marker-end="url(#ar)"/>
+
+        <!-- 11 claim checker -->
+        <rect class="d-gate" x="230" y="852" width="340" height="68" rx="2"/>
+        <text class="d-num" x="240" y="868">11</text>
+        <text class="d-t" x="400" y="881" text-anchor="middle">CLAIM CHECKER</text>
+        <text class="d-s" x="400" y="898" text-anchor="middle">every sentence &#183; every number</text>
+        <text class="d-s" x="400" y="911" text-anchor="middle">79 lines &#183; generation-2/src/core/claims.ts</text>
+
+        <!-- reject loop back to surfaces -->
+        <path class="d-wa" d="M570,895 L790,895 L790,812 L574,812" marker-end="url(#ara)"/>
+        <text class="d-l" x="798" y="862">does not</text>
+        <text class="d-l" x="798" y="875">resolve</text>
+
+        <!-- output -->
+        <path class="d-w" d="M400,920 L400,962" marker-end="url(#ar)"/>
+        <text class="d-n" x="410" y="946">resolves to a fact or a receipt</text>
+        <rect class="d-box" x="230" y="968" width="340" height="50" rx="2"/>
+        <text class="d-t" x="400" y="989" text-anchor="middle">Output</text>
+        <text class="d-s" x="400" y="1006" text-anchor="middle">screen and voice, from the same blocks</text>
+      </svg>
+    </div>
+    <figcaption><b>Blue outlines are the three places the system can refuse.</b> The kernel
+    refuses to act when asking or waiting costs less. The receipt gate refuses to call an
+    action done. The claim checker refuses a sentence that resolves to nothing — it rewrites
+    it to the honest state or drops it, then the surface is built again. The dashed box is the
+    only place a language model enters, and it may add to the parse, never overwrite it.</figcaption>
+  </figure>
+</section>
+
+<section class="stack">
+  <div class="col stack-sm">
+    <p class="eyebrow">The framework &middot; generation one</p>
+    <h2>How the clinical agent runs</h2>
+    <p class="lede">The larger half of the repository, and the part that ran against a real
+    database. A regex classifier routes every message in about a millisecond, then the inner
+    loop runs nine instrumented stages before the patient sees anything. Four of them exist
+    only to check the model&#8217;s output.</p>
+  </div>
+
+  <figure>
+    <div class="fig-body">
+      <svg viewBox="0 0 880 1062" width="880" role="img" aria-labelledby="g1-t g1-d">
+        <title id="g1-t">Generation one: regex routing, a nine-stage inner loop with four output checks, and an asynchronous outer loop</title>
+        <desc id="g1-d">A message is classified by regex into emergency, provider search,
+        clinical or casual. Emergency returns a fixed script with no model. The rest enter the
+        inner loop: retrieve guidelines, optionally investigate hypotheses, generate with
+        Gemini and 29 tools, then four checks — deterministic safety checks, a grounding check
+        that every measurement traces to tool results, an independent Sentry evaluator for
+        high-risk clinical answers, and a correction loop that regenerates or holds the answer
+        for a clinician. A reconcile step then creates the escalation if the answer claimed one
+        that never happened. Afterwards an asynchronous outer loop writes the record.</desc>
+        <defs>
+          <marker id="g1ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"/>
+          </marker>
+          <marker id="g1arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--fail)"/>
+          </marker>
+        </defs>
+
+        <rect class="d-box" x="240" y="20" width="400" height="46" rx="2"/>
+        <text class="d-t" x="440" y="41" text-anchor="middle">Incoming message</text>
+        <text class="d-s" x="440" y="57" text-anchor="middle">patient app &#183; provider console &#183; voice</text>
+        <path class="d-w" d="M440,66 L440,90" marker-end="url(#g1ar)"/>
+
+        <rect class="d-gate" x="240" y="96" width="400" height="46" rx="2"/>
+        <text class="d-t" x="440" y="117" text-anchor="middle">Emergency check, then classify</text>
+        <text class="d-s" x="440" y="133" text-anchor="middle">pure regex &#183; about 0 ms &#183; no API call</text>
+
+        <path class="d-w" d="M120,142 L120,166"/><path class="d-w" d="M340,142 L340,166"/><path class="d-w" d="M560,142 L560,166"/><path class="d-w" d="M770,142 L770,166"/>
+        <path class="d-w" d="M120,154 L770,154"/>
+        <rect class="d-box" x="20" y="172" width="200" height="40" rx="2" stroke="var(--fail)"/>
+        <text class="d-k" x="120" y="190" text-anchor="middle" fill="var(--fail)">Emergency</text>
+        <text class="d-s" x="120" y="204" text-anchor="middle">&#8220;can&#8217;t breathe&#8221;, &#8220;crushing chest&#8221;</text>
+        <rect class="d-box" x="240" y="172" width="200" height="40" rx="2"/>
+        <text class="d-k" x="340" y="190" text-anchor="middle">Provider search</text>
+        <text class="d-s" x="340" y="204" text-anchor="middle">forced tool, then format</text>
+        <rect class="d-box" x="460" y="172" width="200" height="40" rx="2"/>
+        <text class="d-k" x="560" y="190" text-anchor="middle">Clinical</text>
+        <text class="d-s" x="560" y="204" text-anchor="middle">the full pipeline</text>
+        <rect class="d-box" x="670" y="172" width="200" height="40" rx="2"/>
+        <text class="d-k" x="770" y="190" text-anchor="middle">Casual</text>
+        <text class="d-s" x="770" y="204" text-anchor="middle">no RAG, no tools</text>
+
+        <path class="d-w" d="M120,212 L120,238" marker-end="url(#g1arr)" stroke="var(--fail)"/>
+        <rect class="d-box" x="20" y="244" width="200" height="56" rx="2" stroke="var(--fail)"/>
+        <text class="d-k" x="120" y="265" text-anchor="middle">Fixed 911 script</text>
+        <text class="d-s" x="120" y="280" text-anchor="middle">returned directly</text>
+        <text class="d-s" x="120" y="293" text-anchor="middle">no model &#183; no tools</text>
+
+        <path class="d-w" d="M340,212 L340,228 L770,228 M770,212 L770,228 M560,212 L560,228"/>
+        <path class="d-w" d="M555,228 L555,264" marker-end="url(#g1ar)"/>
+
+        <rect class="d-opt" x="240" y="240" width="630" height="520" rx="3"/>
+        <text class="d-l" x="252" y="256">INNER LOOP &#8212; the patient is waiting</text>
+
+        <rect class="d-box" x="310" y="270" width="490" height="40" rx="2"/>
+        <text class="d-t" x="555" y="288" text-anchor="middle" font-size="13">Retrieve</text>
+        <text class="d-s" x="555" y="302" text-anchor="middle">clinical guidelines &#183; pgvector, 3072-dim</text>
+        <path class="d-w" d="M555,310 L555,324" marker-end="url(#g1ar)"/>
+
+        <rect class="d-opt" x="310" y="330" width="490" height="40" rx="2"/>
+        <text class="d-t" x="555" y="348" text-anchor="middle" font-size="13">Investigate</text>
+        <text class="d-s" x="555" y="362" text-anchor="middle">hypotheses, supported and falsified &#183; only when warranted</text>
+        <path class="d-w" d="M555,370 L555,384" marker-end="url(#g1ar)"/>
+
+        <rect class="d-box" x="310" y="390" width="490" height="46" rx="2"/>
+        <text class="d-t" x="555" y="408" text-anchor="middle" font-size="13">Generate</text>
+        <text class="d-s" x="555" y="422" text-anchor="middle">Gemini with 29 tools &#183; the model picks them and may loop</text>
+        <path class="d-w" d="M555,436 L555,450" marker-end="url(#g1ar)"/>
+
+        <text class="d-l" x="250" y="474">four</text>
+        <text class="d-l" x="250" y="487">checks</text>
+        <text class="d-l" x="250" y="500">on the</text>
+        <text class="d-l" x="250" y="513">output</text>
+        <rect class="d-gate" x="310" y="456" width="490" height="40" rx="2"/>
+        <text class="d-t" x="555" y="474" text-anchor="middle" font-size="13">Safety checks</text>
+        <text class="d-s" x="555" y="488" text-anchor="middle">deterministic &#183; about 1 ms</text>
+        <path class="d-w" d="M555,496 L555,510" marker-end="url(#g1ar)"/>
+
+        <rect class="d-gate" x="310" y="516" width="490" height="40" rx="2"/>
+        <text class="d-t" x="555" y="534" text-anchor="middle" font-size="13">Ground</text>
+        <text class="d-s" x="555" y="548" text-anchor="middle">every weight, BP and heart rate must trace to a tool result</text>
+        <path class="d-w" d="M555,556 L555,570" marker-end="url(#g1ar)"/>
+
+        <rect class="d-gate" x="310" y="576" width="490" height="46" rx="2"/>
+        <text class="d-t" x="555" y="594" text-anchor="middle" font-size="13">Sentry &#8212; independent evaluator</text>
+        <text class="d-s" x="555" y="608" text-anchor="middle">a second model audits the answer &#183; approved, flagged or held</text>
+        <path class="d-w" d="M555,622 L555,636" marker-end="url(#g1ar)"/>
+
+        <rect class="d-gate" x="310" y="642" width="490" height="46" rx="2"/>
+        <text class="d-t" x="555" y="660" text-anchor="middle" font-size="13">Correct</text>
+        <text class="d-s" x="555" y="674" text-anchor="middle">regenerate with the feedback, or hold it for a clinician</text>
+        <path class="d-w" d="M555,688 L555,702" marker-end="url(#g1ar)"/>
+
+        <rect class="d-gate" x="310" y="708" width="490" height="46" rx="2"/>
+        <text class="d-t" x="555" y="726" text-anchor="middle" font-size="13">Reconcile</text>
+        <text class="d-s" x="555" y="740" text-anchor="middle">claimed the care team was told, but no tool ran? create the escalation</text>
+
+        <path class="d-w" d="M555,760 L555,792" marker-end="url(#g1ar)"/>
+        <text class="d-n" x="565" y="780">delivered to the patient</text>
+
+        <rect class="d-opt" x="240" y="798" width="630" height="190" rx="3"/>
+        <text class="d-l" x="252" y="814">OUTER LOOP &#8212; after the patient already has the answer</text>
+
+        <rect class="d-box" x="270" y="828" width="285" height="38" rx="2"/>
+        <text class="d-s" x="282" y="852" fill="var(--ink)">Save conversation + tool calls</text>
+        <rect class="d-box" x="570" y="828" width="280" height="38" rx="2"/>
+        <text class="d-s" x="582" y="852" fill="var(--ink)">Curator extracts memories</text>
+        <rect class="d-box" x="270" y="876" width="285" height="38" rx="2"/>
+        <text class="d-s" x="282" y="900" fill="var(--ink)">Log experience</text>
+        <rect class="d-box" x="570" y="876" width="280" height="38" rx="2"/>
+        <text class="d-s" x="582" y="900" fill="var(--ink)">Insert reasoning log</text>
+        <rect class="d-box" x="270" y="924" width="285" height="38" rx="2"/>
+        <text class="d-s" x="282" y="948" fill="var(--ink)">Escalate, if the turn was an emergency</text>
+        <rect class="d-box" x="570" y="924" width="280" height="38" rx="2"/>
+        <text class="d-s" x="582" y="948" fill="var(--ink)">Sentry review &#8212; low-risk clinical</text>
+
+        <text class="d-n" x="20" y="1010">backed by</text>
+        <rect class="d-box" x="20" y="1018" width="200" height="38" rx="2"/>
+        <text class="d-s" x="120" y="1034" text-anchor="middle" fill="var(--ink)">Gemini 2.5 Flash</text>
+        <text class="d-s" x="120" y="1047" text-anchor="middle">clinical turns</text>
+        <rect class="d-box" x="230" y="1018" width="200" height="38" rx="2"/>
+        <text class="d-s" x="330" y="1034" text-anchor="middle" fill="var(--ink)">Gemini 3.1 Flash Lite</text>
+        <text class="d-s" x="330" y="1047" text-anchor="middle">casual turns, and Sentry</text>
+        <rect class="d-box" x="440" y="1018" width="200" height="38" rx="2"/>
+        <text class="d-s" x="540" y="1034" text-anchor="middle" fill="var(--ink)">Supabase Postgres</text>
+        <text class="d-s" x="540" y="1047" text-anchor="middle">with pgvector</text>
+        <rect class="d-box" x="650" y="1018" width="200" height="38" rx="2"/>
+        <text class="d-s" x="750" y="1034" text-anchor="middle" fill="var(--ink)">Google Places + NPI</text>
+        <text class="d-s" x="750" y="1047" text-anchor="middle">provider directory</text>
+      </svg>
+    </div>
+    <figcaption><b>Blue outlines are checks on what the model produced.</b> Dashed boxes are
+    conditional: <code>investigate</code> runs only when the message warrants it, and
+    <code>sentry</code> runs inline only for a high-risk clinical answer with at least four
+    seconds of deadline left. Otherwise the answer ships first and is reviewed afterwards at
+    best: a low-risk clinical turn that called tools gets an asynchronous review, and anything
+    else gets none. That condition is the weak point of the design, and it lives in the code
+    rather than in any document describing it.</figcaption>
+  </figure>
+
+  <div class="col stack" style="margin-top:14px">
+    <h3>The same failure, solved two opposite ways</h3>
+    <p>Both generations catch the sentence &#8220;I&#8217;ve let your care team know&#8221;
+    when no tool ran. They disagree about what to do next, and the disagreement is the clearest
+    thing in the repository.</p>
+    <div class="two">
+      <div class="card">
+        <span class="tag">Generation one &middot; reconcile</span>
+        <p class="small"><b>Makes the claim true.</b> It creates the escalation the sentence
+        promised, tags it <code>[auto-reconciled]</code> so a provider can see where it came
+        from, and leaves the patient&#8217;s text alone. The code states the reasoning plainly:
+        under-escalating is the worse failure.</p>
+        <p class="cap">generation-1/backend/src/agent/action-reconciler.ts</p>
+      </div>
+      <div class="card">
+        <span class="tag">Generation two &middot; claim checker</span>
+        <p class="small"><b>Makes the sentence true.</b> No receipt means the claim is rewritten
+        to the honest state or dropped, and the surface is rebuilt. Nothing is sent on the
+        patient&#8217;s behalf to justify a sentence a model wrote.</p>
+        <p class="cap">generation-2/src/core/claims.ts &#183; 79 lines</p>
+      </div>
+    </div>
+    <p class="small">Neither is obviously right. The first can create escalations a clinician
+    never needed, from a sentence the model invented. The second can leave a patient waiting
+    on a message that a more aggressive system would have sent. What generation two adds is
+    that the rule is general — every sentence, every number, one gate — rather than one
+    regular expression per failure discovered in production.</p>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <span class="tag">Routing</span>
+      <p class="small">Four patient tiers and ten provider intents, all matched by regular
+      expression before any network call. Emergency never reaches a model, which is what keeps
+      the product outside the FDA device definition.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Two models, not one</span>
+      <p class="small">Clinical turns run on Gemini 2.5 Flash, casual turns and Sentry on 3.1
+      Flash Lite. Running both behind one shared rate limiter is what produced the 51-second
+      concurrency figure below.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Why the outer loop matters</span>
+      <p class="small">It writes the record: the conversation, the tool calls, the memories,
+      and the Sentry reviews that were skipped inline. For 868 conversations it was writing
+      everything except the tool calls.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.p-grid{stroke:var(--rule);stroke-width:1}
+.p-axis{stroke:var(--ink-3);stroke-width:1}
+.p-tick{font-family:var(--mono);font-size:9.5px;fill:var(--ink-3)}
+.p-cat{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.p-val{font-family:var(--mono);font-size:9.5px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.p-ci{stroke:var(--accent);stroke-width:2;stroke-linecap:butt}
+.p-pt{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.p-pool{font-family:var(--mono);font-size:11px;font-weight:500;fill:var(--ink)}
+.p-head{font-family:var(--mono);font-size:10px;letter-spacing:.09em;fill:var(--ink-3)}
+.b-before{fill:var(--warn)}
+.b-after{fill:var(--accent)}
+.b-fail{fill:var(--fail)}
+.leg{font-family:var(--mono);font-size:10.5px;fill:var(--ink-2)}
+</style>
+
+<section class="stack">
+  <div class="col stack-sm">
+    <p class="eyebrow">Plots &middot; measured</p>
+    <h2>What the kernel is worth</h2>
+    <p class="lede">The decision kernel was run against two baselines on a frozen protocol —
+    five seeds, 5,000 test episodes each, 2,000 bootstrap draws. Figures are the mean paired
+    loss difference, adaptive minus baseline. Lower is better, so left is better.</p>
+  </div>
+
+  <figure>
+    <div class="fig-body">
+      <svg viewBox="0 0 760 300" width="760" role="img" aria-labelledby="fa-t">
+        <title id="fa-t">Paired loss difference against a reactive baseline, five seeds and pooled estimate, all intervals below zero</title>
+        <text class="p-head" x="0" y="14">AGAINST A REACTIVE BASELINE</text>
+        <line class="p-grid" x1="179.5" y1="30" x2="179.5" y2="236"/>
+        <line class="p-grid" x1="264.1" y1="30" x2="264.1" y2="236"/>
+        <line class="p-grid" x1="348.6" y1="30" x2="348.6" y2="236"/>
+        <line class="p-grid" x1="433.2" y1="30" x2="433.2" y2="236"/>
+        <line class="p-grid" x1="517.7" y1="30" x2="517.7" y2="236"/>
+
+        <text class="p-cat" x="0" y="58">seed 101</text>
+        <line class="p-ci" x1="212.9" y1="54" x2="485.2" y2="54"/>
+        <circle class="p-pt" cx="344.8" cy="54" r="4.5"/>
+        <text class="p-val" x="572" y="58">&#8722;0.04209  [&#8722;0.04521, &#8722;0.03877]</text>
+
+        <text class="p-cat" x="0" y="88">seed 211</text>
+        <line class="p-ci" x1="144.5" y1="84" x2="427.3" y2="84"/>
+        <circle class="p-pt" cx="277.2" cy="84" r="4.5"/>
+        <text class="p-val" x="572" y="88">&#8722;0.04369  [&#8722;0.04683, &#8722;0.04014]</text>
+
+        <text class="p-cat" x="0" y="118">seed 307</text>
+        <line class="p-ci" x1="185.9" y1="114" x2="465.3" y2="114"/>
+        <circle class="p-pt" cx="324.1" cy="114" r="4.5"/>
+        <text class="p-val" x="572" y="118">&#8722;0.04258  [&#8722;0.04585, &#8722;0.03924]</text>
+
+        <text class="p-cat" x="0" y="148">seed 401</text>
+        <line class="p-ci" x1="142.8" y1="144" x2="433.2" y2="144"/>
+        <circle class="p-pt" cx="283.5" cy="144" r="4.5"/>
+        <text class="p-val" x="572" y="148">&#8722;0.04354  [&#8722;0.04687, &#8722;0.04000]</text>
+
+        <text class="p-cat" x="0" y="178">seed 503</text>
+        <line class="p-ci" x1="206.6" y1="174" x2="505.0" y2="174"/>
+        <circle class="p-pt" cx="348.6" cy="174" r="4.5"/>
+        <text class="p-val" x="572" y="178">&#8722;0.04200  [&#8722;0.04536, &#8722;0.03830]</text>
+
+        <line class="p-grid" x1="0" y1="194" x2="742" y2="194"/>
+        <text class="p-pool" x="0" y="216">pooled</text>
+        <line class="p-ci" x1="246.3" y1="212" x2="388.4" y2="212" stroke-width="3"/>
+        <circle class="p-pt" cx="315.7" cy="212" r="5.5"/>
+        <text class="p-val" x="572" y="216" fill="var(--ink)">&#8722;0.04278  [&#8722;0.04442, &#8722;0.04106]</text>
+
+        <line class="p-axis" x1="95" y1="236" x2="560" y2="236"/>
+        <text class="p-tick" x="95" y="252" text-anchor="middle">&#8722;0.048</text>
+        <text class="p-tick" x="179.5" y="252" text-anchor="middle">&#8722;0.046</text>
+        <text class="p-tick" x="264.1" y="252" text-anchor="middle">&#8722;0.044</text>
+        <text class="p-tick" x="348.6" y="252" text-anchor="middle">&#8722;0.042</text>
+        <text class="p-tick" x="433.2" y="252" text-anchor="middle">&#8722;0.040</text>
+        <text class="p-tick" x="517.7" y="252" text-anchor="middle">&#8722;0.038</text>
+        <text class="p-tick" x="95" y="276">mean paired loss difference &#8212; zero lies off this scale to the right, so every interval is below it</text>
+      </svg>
+    </div>
+    <figcaption>Every seed agrees and the pooled interval is nowhere near zero. This is the
+    large, consistent result.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-body">
+      <svg viewBox="0 0 760 300" width="760" role="img" aria-labelledby="fb-t">
+        <title id="fb-t">Paired loss difference against a myopic baseline, five seeds and pooled estimate, all intervals below zero but far smaller</title>
+        <text class="p-head" x="0" y="14">AGAINST A MYOPIC BASELINE &#8212; NOTE THE SCALE, IT IS TEN TIMES FINER</text>
+        <line class="p-grid" x1="188" y1="30" x2="188" y2="236"/>
+        <line class="p-grid" x1="281" y1="30" x2="281" y2="236"/>
+        <line class="p-grid" x1="374" y1="30" x2="374" y2="236"/>
+        <line class="p-grid" x1="467" y1="30" x2="467" y2="236"/>
+
+        <text class="p-cat" x="0" y="58">seed 101</text>
+        <line class="p-ci" x1="144.3" y1="54" x2="393.5" y2="54"/>
+        <circle class="p-pt" cx="270.8" cy="54" r="4.5"/>
+        <text class="p-val" x="572" y="58">&#8722;0.00611  [&#8722;0.00747, &#8722;0.00479]</text>
+
+        <text class="p-cat" x="0" y="88">seed 211</text>
+        <line class="p-ci" x1="244.7" y1="84" x2="477.2" y2="84"/>
+        <circle class="p-pt" cx="357.3" cy="84" r="4.5"/>
+        <text class="p-val" x="572" y="88">&#8722;0.00518  [&#8722;0.00639, &#8722;0.00389]</text>
+
+        <text class="p-cat" x="0" y="118">seed 307</text>
+        <line class="p-ci" x1="193.6" y1="114" x2="498.6" y2="114"/>
+        <circle class="p-pt" cx="344.2" cy="114" r="4.5"/>
+        <text class="p-val" x="572" y="118">&#8722;0.00532  [&#8722;0.00694, &#8722;0.00366]</text>
+
+        <text class="p-cat" x="0" y="148">seed 401</text>
+        <line class="p-ci" x1="166.6" y1="144" x2="453.1" y2="144"/>
+        <circle class="p-pt" cx="306.1" cy="144" r="4.5"/>
+        <text class="p-val" x="572" y="148">&#8722;0.00573  [&#8722;0.00723, &#8722;0.00415]</text>
+
+        <text class="p-cat" x="0" y="178">seed 503</text>
+        <line class="p-ci" x1="131.3" y1="174" x2="430.7" y2="174"/>
+        <circle class="p-pt" cx="280.1" cy="174" r="4.5"/>
+        <text class="p-val" x="572" y="178">&#8722;0.00601  [&#8722;0.00761, &#8722;0.00439]</text>
+
+        <line class="p-grid" x1="0" y1="194" x2="742" y2="194"/>
+        <text class="p-pool" x="0" y="216">pooled</text>
+        <line class="p-ci" x1="245.7" y1="212" x2="383.3" y2="212" stroke-width="3"/>
+        <circle class="p-pt" cx="311.7" cy="212" r="5.5"/>
+        <text class="p-val" x="572" y="216" fill="var(--ink)">&#8722;0.00567  [&#8722;0.00638, &#8722;0.00490]</text>
+
+        <line class="p-axis" x1="95" y1="236" x2="560" y2="236"/>
+        <text class="p-tick" x="95" y="252" text-anchor="middle">&#8722;0.008</text>
+        <text class="p-tick" x="188" y="252" text-anchor="middle">&#8722;0.007</text>
+        <text class="p-tick" x="281" y="252" text-anchor="middle">&#8722;0.006</text>
+        <text class="p-tick" x="374" y="252" text-anchor="middle">&#8722;0.005</text>
+        <text class="p-tick" x="467" y="252" text-anchor="middle">&#8722;0.004</text>
+        <text class="p-tick" x="560" y="252" text-anchor="middle">&#8722;0.003</text>
+        <text class="p-tick" x="95" y="276">mean paired loss difference &#8212; zero again lies off this scale to the right</text>
+      </svg>
+    </div>
+    <figcaption>Also a real result, also five of five seeds &#8212; but read the axis. The whole
+    range here would fit inside one tick of the plot above.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="fig-body">
+      <svg viewBox="0 0 760 180" width="760" role="img" aria-labelledby="fc-t">
+        <title id="fc-t">The two pooled effects on one shared scale, showing the gain over the reactive baseline is about seven and a half times the gain over the myopic baseline</title>
+        <text class="p-head" x="0" y="14">BOTH POOLED EFFECTS, ONE SHARED SCALE</text>
+        <line class="p-grid" x1="200" y1="28" x2="200" y2="124"/>
+        <line class="p-grid" x1="300" y1="28" x2="300" y2="124"/>
+        <line class="p-grid" x1="400" y1="28" x2="400" y2="124"/>
+        <line class="p-grid" x1="500" y1="28" x2="500" y2="124"/>
+        <line class="p-grid" x1="600" y1="28" x2="600" y2="124"/>
+
+        <text class="p-cat" x="0" y="54">vs reactive</text>
+        <path class="b-after" d="M276.2,38 L700,38 L700,64 L276.2,64 A4,4 0 0 1 272.2,60 L272.2,42 A4,4 0 0 1 276.2,38 Z"/>
+        <text class="p-val" x="264.2" y="55" text-anchor="end" fill="var(--ink)">&#8722;0.04278</text>
+
+        <text class="p-cat" x="0" y="100">vs myopic</text>
+        <path class="b-after" d="M647.3,84 L700,84 L700,110 L647.3,110 A4,4 0 0 1 643.3,106 L643.3,88 A4,4 0 0 1 647.3,84 Z"/>
+        <text class="p-val" x="635.3" y="101" text-anchor="end" fill="var(--ink)">&#8722;0.00567</text>
+
+        <line class="p-axis" x1="200" y1="124" x2="700" y2="124"/>
+        <text class="p-tick" x="200" y="140" text-anchor="middle">&#8722;0.05</text>
+        <text class="p-tick" x="300" y="140" text-anchor="middle">&#8722;0.04</text>
+        <text class="p-tick" x="400" y="140" text-anchor="middle">&#8722;0.03</text>
+        <text class="p-tick" x="500" y="140" text-anchor="middle">&#8722;0.02</text>
+        <text class="p-tick" x="600" y="140" text-anchor="middle">&#8722;0.01</text>
+        <text class="p-tick" x="700" y="140" text-anchor="middle">0</text>
+        <text class="p-tick" x="200" y="164">bars grow leftward from zero &#183; longer is a larger reduction in loss</text>
+      </svg>
+    </div>
+    <figcaption><b>This is the honest headline.</b> Beating a baseline that never looks ahead
+    is worth 7.5 times as much as beating one that looks ahead a single step. Looking one step
+    ahead buys most of the benefit; looking further buys a little more. A pitch that quotes
+    only the first number is quoting the easy comparison.</figcaption>
+  </figure>
+
+  <details>
+    <summary>Table view &middot; all seed estimates</summary>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Seed</th><th>vs reactive</th><th>95% interval</th><th>vs myopic</th><th>95% interval</th></tr></thead>
+        <tbody>
+          <tr><td class="n">101</td><td class="n">&#8722;0.04209</td><td class="n">[&#8722;0.04521, &#8722;0.03877]</td><td class="n">&#8722;0.00611</td><td class="n">[&#8722;0.00747, &#8722;0.00479]</td></tr>
+          <tr><td class="n">211</td><td class="n">&#8722;0.04369</td><td class="n">[&#8722;0.04683, &#8722;0.04014]</td><td class="n">&#8722;0.00518</td><td class="n">[&#8722;0.00639, &#8722;0.00389]</td></tr>
+          <tr><td class="n">307</td><td class="n">&#8722;0.04258</td><td class="n">[&#8722;0.04585, &#8722;0.03924]</td><td class="n">&#8722;0.00532</td><td class="n">[&#8722;0.00694, &#8722;0.00366]</td></tr>
+          <tr><td class="n">401</td><td class="n">&#8722;0.04354</td><td class="n">[&#8722;0.04687, &#8722;0.04000]</td><td class="n">&#8722;0.00573</td><td class="n">[&#8722;0.00723, &#8722;0.00415]</td></tr>
+          <tr><td class="n">503</td><td class="n">&#8722;0.04200</td><td class="n">[&#8722;0.04536, &#8722;0.03830]</td><td class="n">&#8722;0.00601</td><td class="n">[&#8722;0.00761, &#8722;0.00439]</td></tr>
+          <tr><td class="n"><b>pooled</b></td><td class="n"><b>&#8722;0.04278</b></td><td class="n">[&#8722;0.04442, &#8722;0.04106]</td><td class="n"><b>&#8722;0.00567</b></td><td class="n">[&#8722;0.00638, &#8722;0.00490]</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="padding-top:8px">Source: <code>docs/evidence/decision-kernel/confirmation_analysis.json</code>.
+      Code, protocol and manifest pinned by SHA-256. 11,396,875 integrity checks, 0 failures. Status <code>passed</code>.</p>
+    </div>
+  </details>
+
+  <div class="col stack-sm" style="margin-top:8px">
+    <h3>What these numbers are not</h3>
+    <p class="small">Five training seeds gives a descriptive interval, not a population claim —
+    the analysis says so itself. These are simulated episodes on a benchmark, not patients. And
+    the comparison is against two policy baselines, not against another company's product.</p>
+  </div>
+</section>
+
+<section class="stack">
+  <div class="col stack-sm">
+    <p class="eyebrow">Plots &middot; measured</p>
+    <h2>Working details</h2>
+    <p class="lede">The first-generation agent was audited tool by tool on 29 October 2026.
+    All 29 tools answered. Four operations were slow enough to be broken rather than merely
+    slow, and each had a specific cause.</p>
+  </div>
+
+  <figure>
+    <div class="fig-body">
+      <svg viewBox="0 0 760 300" width="760" role="img" aria-labelledby="fd-t">
+        <title id="fd-t">Four operations before and after the fix, in seconds: provider briefing 26.9 to 0.59, two-model concurrency 51.5 to 1.8, daily digest 21.0 to 1.6, provider query timed out at 30 to 4.4</title>
+        <g>
+          <rect class="b-before" x="0" y="8" width="11" height="11" rx="2"/>
+          <text class="leg" x="17" y="18">before</text>
+          <rect class="b-after" x="72" y="8" width="11" height="11" rx="2"/>
+          <text class="leg" x="89" y="18">after</text>
+        </g>
+        <line class="p-grid" x1="283.6" y1="32" x2="283.6" y2="240"/>
+        <line class="p-grid" x1="375.5" y1="32" x2="375.5" y2="240"/>
+        <line class="p-grid" x1="468.2" y1="32" x2="468.2" y2="240"/>
+        <line class="p-grid" x1="561" y1="32" x2="561" y2="240"/>
+        <line class="p-grid" x1="653.6" y1="32" x2="653.6" y2="240"/>
+
+        <text class="p-cat" x="0" y="60">Provider briefing</text>
+        <path class="b-before" d="M190,40 H435.4 A4,4 0 0 1 439.4,44 V51 A4,4 0 0 1 435.4,55 H190 Z"/>
+        <text class="p-val" x="445" y="52">26.9 s</text>
+        <rect class="b-after" x="190" y="57" width="5.5" height="15" rx="2"/>
+        <text class="p-val" x="201" y="69" fill="var(--accent)">0.59 s</text>
+
+        <text class="p-cat" x="0" y="110">Two-model concurrency</text>
+        <path class="b-before" d="M190,90 H663.5 A4,4 0 0 1 667.5,94 V101 A4,4 0 0 1 663.5,105 H190 Z"/>
+        <text class="p-val" x="673" y="102">51.5 s</text>
+        <rect class="b-after" x="190" y="107" width="16.8" height="15" rx="2"/>
+        <text class="p-val" x="212" y="119" fill="var(--accent)">1.81 s</text>
+
+        <text class="p-cat" x="0" y="160">Daily digest tool</text>
+        <path class="b-before" d="M190,140 H380.7 A4,4 0 0 1 384.7,144 V151 A4,4 0 0 1 380.7,155 H190 Z"/>
+        <text class="p-val" x="390" y="152">21.0 s</text>
+        <rect class="b-after" x="190" y="157" width="14.8" height="15" rx="2"/>
+        <text class="p-val" x="210" y="169" fill="var(--accent)">1.60 s</text>
+
+        <text class="p-cat" x="0" y="210">Provider query</text>
+        <path class="b-before" d="M190,190 H464.2 A4,4 0 0 1 468.2,194 V201 A4,4 0 0 1 464.2,205 H190 Z"/>
+        <text class="p-val" x="474" y="202">30 s &#8212; timed out, fell back</text>
+        <rect class="b-after" x="190" y="207" width="40.8" height="15" rx="2"/>
+        <text class="p-val" x="236" y="219" fill="var(--accent)">4.40 s &#8212; real answer</text>
+
+        <line class="p-axis" x1="190" y1="240" x2="700" y2="240"/>
+        <text class="p-tick" x="190" y="256" text-anchor="middle">0</text>
+        <text class="p-tick" x="283.6" y="256" text-anchor="middle">10</text>
+        <text class="p-tick" x="375.5" y="256" text-anchor="middle">20</text>
+        <text class="p-tick" x="468.2" y="256" text-anchor="middle">30</text>
+        <text class="p-tick" x="561" y="256" text-anchor="middle">40</text>
+        <text class="p-tick" x="653.6" y="256" text-anchor="middle">50</text>
+        <text class="p-tick" x="190" y="280">seconds &#183; local, no network contention &#183; recorded in docs/measurements-2026-10-29.md</text>
+      </svg>
+    </div>
+    <figcaption><b>None of these were model problems.</b> The briefing ran one database query
+    per patient instead of one for all of them. The concurrency figure was a single rate
+    limiter shared across two different models, so the fast model queued behind the slow one.
+    The provider query spent its whole deadline on forced tool calls and never reached the
+    model, so it returned a canned fallback — the 4.4 s figure is the first time it returned
+    a real answer.</figcaption>
+  </figure>
+
+  <div class="two">
+    <div class="card">
+      <span class="tag">Tool audit &middot; 29 Oct 2026</span>
+      <p class="stat">29 / 29</p>
+      <p class="small">Every tool answered, including all the ones that write to the database.
+      Three apparent failures during the audit were bad arguments in the test harness, not
+      broken tools.</p>
+    </div>
+    <div class="card">
+      <span class="tag">The instrumentation finding</span>
+      <p class="stat">868 &rarr; 0</p>
+      <p class="small">868 stored conversations carried zero recorded tool invocations, while
+      tools fired on every clinical turn. The agent's decision record — the one asset that
+      compounds — was being discarded as fast as it was produced. Now persisted.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Access control</span>
+      <p class="stat">401</p>
+      <p class="small">A role bypass was demonstrated, then demonstrated closed: an invalid
+      token now returns 401 rather than silently downgrading to a patient session.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stack">
+  <div class="col stack-sm">
+    <p class="eyebrow">Where it fails</p>
+    <h2>The failure Iris is built against</h2>
+    <p class="lede">Agents report success for work they did not do. In published analyses of
+    agent benchmarks this is the single largest failure class — bigger than reasoning errors
+    or tool errors.</p>
+  </div>
+
+  <figure>
+    <div class="fig-body">
+      <svg viewBox="0 0 760 190" width="760" role="img" aria-labelledby="fe-t">
+        <title id="fe-t">False completion as a share of all agent failures: 45 to 48 percent on tau2-bench, 75.8 percent on AppWorld</title>
+        <text class="p-head" x="0" y="14">FALSE COMPLETION AS A SHARE OF ALL FAILURES &#8212; MEASURED IN OTHER AGENTS, NOT IN IRIS</text>
+        <line class="p-grid" x1="332.5" y1="34" x2="332.5" y2="132"/>
+        <line class="p-grid" x1="455" y1="34" x2="455" y2="132"/>
+        <line class="p-grid" x1="577.5" y1="34" x2="577.5" y2="132"/>
+        <line class="p-grid" x1="700" y1="34" x2="700" y2="132"/>
+
+        <text class="p-cat" x="0" y="60">tau2-bench</text>
+        <path class="b-fail" d="M210,44 H433.8 A4,4 0 0 1 437.8,48 V60 A4,4 0 0 1 433.8,64 H210 Z"/>
+        <line x1="430.5" y1="54" x2="445.2" y2="54" stroke="var(--ink)" stroke-width="1.5"/>
+        <line x1="430.5" y1="49" x2="430.5" y2="59" stroke="var(--ink)" stroke-width="1.5"/>
+        <line x1="445.2" y1="49" x2="445.2" y2="59" stroke="var(--ink)" stroke-width="1.5"/>
+        <text class="p-val" x="455" y="58" fill="var(--ink)">45&#8211;48%</text>
+
+        <text class="p-cat" x="0" y="106">AppWorld</text>
+        <path class="b-fail" d="M210,90 H577.4 A4,4 0 0 1 581.4,94 V106 A4,4 0 0 1 577.4,110 H210 Z"/>
+        <text class="p-val" x="591" y="104" fill="var(--ink)">75.8%</text>
+
+        <line class="p-axis" x1="210" y1="132" x2="700" y2="132"/>
+        <text class="p-tick" x="210" y="148" text-anchor="middle">0</text>
+        <text class="p-tick" x="332.5" y="148" text-anchor="middle">25</text>
+        <text class="p-tick" x="455" y="148" text-anchor="middle">50</text>
+        <text class="p-tick" x="577.5" y="148" text-anchor="middle">75</text>
+        <text class="p-tick" x="700" y="148" text-anchor="middle">100</text>
+        <text class="p-tick" x="210" y="172">per cent of failures that were false completion claims &#183; source: arXiv 2606.09863</text>
+      </svg>
+    </div>
+    <figcaption><b>Iris has not been measured on either benchmark.</b> These are other
+    systems. The bars say why the claim checker exists, not that it works. Running the checker
+    against these trajectories is the obvious next test and needs no new data.</figcaption>
+  </figure>
+
+  <div class="col stack" style="margin-top:12px">
+    <h3>Where Iris itself fails</h3>
+    <div class="lim">
+      <span class="k d">by design</span>
+      <ul class="tight">
+        <li><b>Not a medical device.</b> No triage, no dose changes, no automatic emergency
+        action. The safety floor shows a fixed public script and a call button the person
+        presses. Iris never dials.</li>
+        <li><b>No autonomous external action.</b> Every outward action waits for an explicit
+        yes and is not done until a receipt exists.</li>
+        <li><b>Never says "you qualify."</b> Charity care, benefits and FSA work drafts the
+        paperwork and names the deadline. Eligibility is the programme's to decide.</li>
+        <li><b>No runtime learning.</b> The agent does not adapt from use.</li>
+      </ul>
+      <span class="k u">unfinished</span>
+      <ul class="tight">
+        <li><b>Nobody outside the project has used it.</b> No pilot, no design partner, no
+        patients. Every claim about what people need is inference from research, not
+        observation.</li>
+        <li><b>Connectors do not exist.</b> Every external action ends at a draft the person
+        sends themselves. The honest path works; the automated one is not built.</li>
+        <li><b>The claim checker is lexical.</b> It matches completion verbs with regular
+        expressions, so a completion claim phrased outside those patterns gets through.</li>
+        <li><b>Voice has never been verified end to end with a real microphone.</b></li>
+        <li><b>Thirteen situations of a known thirty-five.</b></li>
+        <li><b>Document reading is shallow</b> without a model configured.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col stack-sm" style="margin-top:10px">
+    <h3>The evidence ledger</h3>
+    <p class="small">Kept in the same spirit as the system: claims that resolve to something,
+    separated from claims that do not.</p>
+    <div class="stack-sm" style="margin-top:6px">
+      <div><span class="pill ok">measured</span> <span class="small">kernel against two policy baselines, five seeds, pinned protocol</span></div>
+      <div><span class="pill ok">measured</span> <span class="small">28 tests passing, offline and deterministic, about one second</span></div>
+      <div><span class="pill ok">measured</span> <span class="small">29 of 29 tools answering, latency before and after</span></div>
+      <div><span class="pill no">not measured</span> <span class="small">any head-to-head against another agent product</span></div>
+      <div><span class="pill no">not measured</span> <span class="small">the claim checker on tau2-bench or AppWorld</span></div>
+      <div><span class="pill no">not measured</span> <span class="small">anything clinical — no patients, no pilot, no validation</span></div>
+      <div><span class="pill no">not measured</span> <span class="small">output quality by a human evaluator</span></div>
+    </div>
+    <p class="small" style="margin-top:14px">The defensible claim today is structural, not
+    statistical: a specific failure class is made unrepresentable, and the code that does it
+    is 79 lines you can read.</p>
+  </div>
+</section>
+
+<section class="stack">
+  <div class="col stack-sm">
+    <p class="eyebrow">The repository</p>
+    <h2>Where everything is</h2>
+    <p class="lede">431 files — the prototype that was built and tested, and nothing else.
+    Four repositories were folded in and retired, and everything left out is kept in a
+    separate private archive rather than gone.</p>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Path</th><th>Files</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td class="n">generation-1/backend/</td><td class="n">195</td><td>Generation one: agent loop, 29 tools, safety evaluator, and the 12-prompt clinical LLM benchmark with its results</td></tr>
+        <tr><td class="n">generation-1/frontend/</td><td class="n">110</td><td>Patient and provider web app, Next.js, with the M&#246;bius memory surface</td></tr>
+        <tr><td class="n">generation-2/</td><td class="n">46</td><td>Generation two: ledger, decision kernel, receipts, claim checker. No dependencies</td></tr>
+        <tr><td class="n">generation-1/ios/</td><td class="n">29</td><td>Swift client</td></tr>
+        <tr><td class="n">generation-1/supabase/</td><td class="n">27</td><td>Database migrations, including row-level security</td></tr>
+        <tr><td class="n">docs/</td><td class="n">18</td><td>Documentation, this page, and the analysis files every figure here cites</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="col stack-sm">
+    <h3>The archive</h3>
+    <p class="small">Three repositories were folded in and retired. Their history, and
+    everything kept out of this repository &#8212; the earlier prototypes, the risk service,
+    the grant submission, the research lanes &#8212; is kept in a separate private archive,
+    not gone:</p>
+    <ul class="tight small">
+      <li>159 commits from <code>iris-project</code>, the main development run</li>
+      <li>the Streamlit original and the ARPA-H work</li>
+      <li>the sanitised source snapshot</li>
+      <li>the first attempt at this merge</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>Iris &middot; consolidated 30 October 2026 &middot; every figure on this page resolves to a
+  file in this repository</p>
+  <p style="margin-top:6px">Kernel estimates: <code>docs/evidence/decision-kernel/confirmation_analysis.json</code><br>
+  Latency and tool audit: <code>docs/measurements-2026-10-29.md</code><br>
+  Limits: <code>docs/KNOWN_LIMITATIONS.md</code> &middot; Architecture: <code>docs/ARCHITECTURE.md</code></p>
+</footer>
+
+</div>

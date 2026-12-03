@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="fa-t" width="760" height="300">
+<style>
+svg{--bg:#f7f8fa;--surface:#fdfdfe;--surface-2:#eef1f5;--ink:#10151b;--ink-2:#4a535e;--ink-3:#7b858f;--rule:#dfe4ea;--accent:#2a78d6;--warn:#eb6834;--pass:#1baf7a;--fail:#e34948;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+@media (prefers-color-scheme:dark){svg{--bg:#121619;--surface:#181d21;--surface-2:#1f262b;--ink:#e9edf0;--ink-2:#a8b2bb;--ink-3:#78828c;--rule:#293036;--accent:#3987e5;--warn:#d95926;--pass:#199e70;--fail:#e66767;}}
+.d-box{fill:var(--surface-2);stroke:var(--rule);stroke-width:1}
+.d-gate{fill:var(--surface-2);stroke:var(--accent);stroke-width:1.5}
+.d-store{fill:var(--surface-2);stroke:var(--ink-3);stroke-width:1.5}
+.d-opt{fill:none;stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 3}
+.d-t{font-family:var(--body);font-size:14px;font-weight:500;fill:var(--ink)}
+.d-s{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.d-k{font-family:var(--mono);font-size:11px;font-weight:500;fill:var(--ink)}
+.d-l{font-family:var(--mono);font-size:10.5px;fill:var(--accent)}
+.d-n{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.d-w{stroke:var(--ink-3);stroke-width:1.3;fill:none}
+.d-wa{stroke:var(--accent);stroke-width:1.3;fill:none}
+.d-num{font-family:var(--mono);font-size:10px;fill:var(--ink-3)}
+.p-grid{stroke:var(--rule);stroke-width:1}
+.p-axis{stroke:var(--ink-3);stroke-width:1}
+.p-tick{font-family:var(--mono);font-size:9.5px;fill:var(--ink-3)}
+.p-cat{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.p-val{font-family:var(--mono);font-size:9.5px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.p-ci{stroke:var(--accent);stroke-width:2;stroke-linecap:butt}
+.p-pt{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.p-pool{font-family:var(--mono);font-size:11px;font-weight:500;fill:var(--ink)}
+.p-head{font-family:var(--mono);font-size:10px;letter-spacing:.09em;fill:var(--ink-3)}
+.b-before{fill:var(--warn)}
+.b-after{fill:var(--accent)}
+.b-fail{fill:var(--fail)}
+.leg{font-family:var(--mono);font-size:10.5px;fill:var(--ink-2)}
+.bg{fill:var(--bg)}
+</style>
+<rect class="bg" x="0" y="0" width="760" height="300"/>
+<title id="fa-t">Paired loss difference against a reactive baseline, five seeds and pooled estimate, all intervals below zero</title>
+        <text class="p-head" x="0" y="14">AGAINST A REACTIVE BASELINE</text>
+        <line class="p-grid" x1="179.5" y1="30" x2="179.5" y2="236"/>
+        <line class="p-grid" x1="264.1" y1="30" x2="264.1" y2="236"/>
+        <line class="p-grid" x1="348.6" y1="30" x2="348.6" y2="236"/>
+        <line class="p-grid" x1="433.2" y1="30" x2="433.2" y2="236"/>
+        <line class="p-grid" x1="517.7" y1="30" x2="517.7" y2="236"/>
+
+        <text class="p-cat" x="0" y="58">seed 101</text>
+        <line class="p-ci" x1="212.9" y1="54" x2="485.2" y2="54"/>
+        <circle class="p-pt" cx="344.8" cy="54" r="4.5"/>
+        <text class="p-val" x="572" y="58">&#8722;0.04209  [&#8722;0.04521, &#8722;0.03877]</text>
+
+        <text class="p-cat" x="0" y="88">seed 211</text>
+        <line class="p-ci" x1="144.5" y1="84" x2="427.3" y2="84"/>
+        <circle class="p-pt" cx="277.2" cy="84" r="4.5"/>
+        <text class="p-val" x="572" y="88">&#8722;0.04369  [&#8722;0.04683, &#8722;0.04014]</text>
+
+        <text class="p-cat" x="0" y="118">seed 307</text>
+        <line class="p-ci" x1="185.9" y1="114" x2="465.3" y2="114"/>
+        <circle class="p-pt" cx="324.1" cy="114" r="4.5"/>
+        <text class="p-val" x="572" y="118">&#8722;0.04258  [&#8722;0.04585, &#8722;0.03924]</text>
+
+        <text class="p-cat" x="0" y="148">seed 401</text>
+        <line class="p-ci" x1="142.8" y1="144" x2="433.2" y2="144"/>
+        <circle class="p-pt" cx="283.5" cy="144" r="4.5"/>
+        <text class="p-val" x="572" y="148">&#8722;0.04354  [&#8722;0.04687, &#8722;0.04000]</text>
+
+        <text class="p-cat" x="0" y="178">seed 503</text>
+        <line class="p-ci" x1="206.6" y1="174" x2="505.0" y2="174"/>
+        <circle class="p-pt" cx="348.6" cy="174" r="4.5"/>
+        <text class="p-val" x="572" y="178">&#8722;0.04200  [&#8722;0.04536, &#8722;0.03830]</text>
+
+        <line class="p-grid" x1="0" y1="194" x2="742" y2="194"/>
+        <text class="p-pool" x="0" y="216">pooled</text>
+        <line class="p-ci" x1="246.3" y1="212" x2="388.4" y2="212" stroke-width="3"/>
+        <circle class="p-pt" cx="315.7" cy="212" r="5.5"/>
+        <text class="p-val" x="572" y="216" fill="var(--ink)">&#8722;0.04278  [&#8722;0.04442, &#8722;0.04106]</text>
+
+        <line class="p-axis" x1="95" y1="236" x2="560" y2="236"/>
+        <text class="p-tick" x="95" y="252" text-anchor="middle">&#8722;0.048</text>
+        <text class="p-tick" x="179.5" y="252" text-anchor="middle">&#8722;0.046</text>
+        <text class="p-tick" x="264.1" y="252" text-anchor="middle">&#8722;0.044</text>
+        <text class="p-tick" x="348.6" y="252" text-anchor="middle">&#8722;0.042</text>
+        <text class="p-tick" x="433.2" y="252" text-anchor="middle">&#8722;0.040</text>
+        <text class="p-tick" x="517.7" y="252" text-anchor="middle">&#8722;0.038</text>
+        <text class="p-tick" x="95" y="276">mean paired loss difference &#8212; zero lies off this scale to the right, so every interval is below it</text>
+</svg>

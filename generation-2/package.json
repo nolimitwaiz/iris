@@ -1,0 +1,14 @@
+{
+  "name": "iris2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Iris 2 — an agent that works for the patient. Zero dependencies; runs on Node 24 or entirely in a browser tab.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server/main.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "../generation-1/backend/node_modules/.bin/tsc -p tsconfig.json",
+    "demo": "node scenarios/run.ts"
+  }
+}

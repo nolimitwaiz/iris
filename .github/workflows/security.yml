@@ -1,0 +1,94 @@
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly Monday 09:00 UTC audit of the main branch — catches new CVEs
+    # in already-merged deps.
+    - cron: "0 9 * * 1"
+
+jobs:
+  gitleaks:
+    name: secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history so gitleaks can scan everything
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  npm-audit-backend:
+    name: npm audit (backend)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: generation-1/backend/package-lock.json
+      - run: npm ci
+        working-directory: generation-1/backend
+      # Break the build on CRITICAL or HIGH vulnerabilities in prod deps.
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: generation-1/backend
+
+  npm-audit-frontend:
+    name: npm audit (frontend)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: generation-1/frontend/package-lock.json
+      - run: npm ci
+        working-directory: generation-1/frontend
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: generation-1/frontend
+
+  typecheck-test:
+    name: backend typecheck + tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: generation-1/backend/package-lock.json
+      - run: npm ci
+        working-directory: generation-1/backend
+      - run: npx tsc --noEmit
+        working-directory: generation-1/backend
+      - run: npm test
+        working-directory: generation-1/backend
+
+  codeql:
+    name: codeql (semantic analysis)
+    # Code scanning is not available on this private repository, so the upload always failed.
+    # It runs again automatically if the repository is made public.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        # No Python remains on main since the repository was arranged by generation.
+        language: [javascript-typescript]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-and-quality
+      - uses: github/codeql-action/analyze@v3

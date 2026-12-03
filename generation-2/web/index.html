@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Iris, a voice-first health agent that works for you.">
+  <title>Iris</title>
+  <link rel="stylesheet" href="/web/style.css">
+  <script>
+    try { var t = localStorage.getItem('iris2.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="module" src="/web/app.ts"></script>
+</head>
+<body data-phase="idle">
+  <a class="skip" href="#say-input">Skip to the message box</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="brand">Iris</h1>
+      <span id="demo-badge" class="badge demo" hidden>Demo data</span>
+      <div class="top-actions">
+        <button type="button" id="wake" class="text-btn" aria-pressed="false" title="Listen for the phrase “Hey Iris”">Hey Iris</button>
+        <button type="button" id="voice-out" class="text-btn voice-toggle" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path class="waves" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span id="voice-out-label">Voice off</span>
+        </button>
+        <button type="button" id="theme" class="icon-btn" aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g class="rays" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></g></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="alerts" class="alerts" role="region" aria-label="Emergency alerts"></div>
+
+  <main class="layout">
+    <section class="now" aria-labelledby="now-title">
+      <h2 id="now-title" class="visually-hidden">Now</h2>
+      <div class="presence">
+        <div class="orb" id="orb-wrap" data-state="idle"><canvas id="orb" aria-hidden="true"></canvas></div>
+        <div class="presence-text">
+          <p id="status" class="status"></p>
+          <p id="caption" class="caption" aria-live="polite"></p>
+        </div>
+        <button type="button" id="stop" class="btn ghost stop" hidden>Stop</button>
+      </div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div id="surfaces" class="surfaces"></div>
+    </section>
+
+    <aside class="rail" aria-labelledby="home-title">
+      <h2 id="home-title" class="rail-title">Home</h2>
+      <div class="mode-card">
+        <p id="mode-label" class="mode-label">Connecting</p>
+        <p id="mode-detail" class="muted small"></p>
+        <div class="seg" role="group" aria-label="Where Iris runs">
+          <button type="button" data-mode="device" aria-pressed="false">On-device</button>
+          <button type="button" data-mode="server" aria-pressed="false">Server</button>
+        </div>
+      </div>
+      <section class="rail-section" aria-labelledby="h-sit">
+        <h3 id="h-sit">Open situations</h3>
+        <ul id="rail-situations" class="rail-list"></ul>
+      </section>
+      <section class="rail-section" aria-labelledby="h-others">
+        <h3 id="h-others">What others owe you</h3>
+        <ul id="rail-others" class="rail-list"></ul>
+      </section>
+      <section class="rail-section" aria-labelledby="h-mine">
+        <h3 id="h-mine">What you owe</h3>
+        <ul id="rail-mine" class="rail-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="composer">
+    <form id="composer" class="composer-inner" autocomplete="off">
+      <button type="button" id="doc-btn" class="icon-btn" aria-label="Add a document" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 01-.5.5h-10A.5.5 0 017 20V3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3.5V8h4M9.5 12.5h5M9.5 15.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <label for="say-input" class="visually-hidden">Tell Iris</label>
+      <input id="say-input" type="text" placeholder="Tell Iris what’s going on" enterkeyhint="send">
+      <button type="button" id="mic" class="mic" aria-label="Talk to Iris (hold, or tap)" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11.5a6 6 0 0012 0M12 17.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button type="submit" id="send" class="icon-btn send" aria-label="Send">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+    <div class="composer-meta">
+      <span id="mic-note" class="muted small"></span>
+      <span class="spacer"></span>
+      <span id="clock" class="clock small" hidden><span id="clock-text"></span> <button type="button" id="clock-reset" class="text-btn small">Reset</button></span>
+      <button type="button" id="tomorrow" class="text-btn small" title="Advance a simulated clock by one day and check follow-ups">Simulate tomorrow</button>
+    </div>
+  </footer>
+
+  <dialog id="doc-dialog" aria-labelledby="doc-title">
+    <form id="doc-form" class="doc-form">
+      <h2 id="doc-title">Add a document</h2>
+      <fieldset class="kinds">
+        <legend>What is it?</legend>
+        <label><input type="radio" name="doc-kind" value="bill" checked><span>Bill</span></label>
+        <label><input type="radio" name="doc-kind" value="eob"><span>EOB</span></label>
+        <label><input type="radio" name="doc-kind" value="denial"><span>Denial letter</span></label>
+        <label><input type="radio" name="doc-kind" value="rx_label"><span>Pill bottle label</span></label>
+        <label><input type="radio" name="doc-kind" value="insurance_card"><span>Insurance card</span></label>
+      </fieldset>
+      <label for="doc-text" class="field-label">Paste the text</label>
+      <textarea id="doc-text" class="field doc" rows="10" spellcheck="false"></textarea>
+      <div class="dialog-actions">
+        <button type="button" id="doc-sample" class="btn ghost">Use a sample</button>
+        <span class="spacer"></span>
+        <button type="submit" value="cancel" class="btn ghost" formnovalidate>Cancel</button>
+        <button type="submit" value="send" class="btn primary">Read it</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="boot-fail" class="boot-fail" role="alert" hidden>
+    The Iris client did not start. Open it through the Iris server, which serves the TypeScript files as JavaScript.
+  </div>
+  <script>
+    setTimeout(function () {
+      if (!document.documentElement.dataset.booted) document.getElementById('boot-fail').hidden = false;
+    }, 5000);
+  </script>
+</body>
+</html>

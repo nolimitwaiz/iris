@@ -1,0 +1,13 @@
+{
+  "job_id": "1801500",
+  "dependency": "afterok:1801496",
+  "resources": {
+    "cpus": 1,
+    "memory": "4G",
+    "wall_time": "00:30:00"
+  },
+  "purpose": "Frozen saved-artifact trace auditing and registered hierarchical bootstrap; no model fitting or new prediction",
+  "expected_code_sha256": "d679550fe18c978cf48eee9b8925463d5e437f372b6945e445fc78d729000f00",
+  "analyzer": "confirmation_source/addon/tools/analyze_confirmation.py",
+  "output": "confirmation_analysis.json"
+}
