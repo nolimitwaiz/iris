@@ -17,7 +17,7 @@ export async function curateInteraction(
 
   try {
     // The message itself stays out of the log: it is health information.
-    console.log(`[CURATOR] Starting for patient ${oneLine(patientId)} (${patientMessage.length} characters)`);
+    console.log(`[CURATOR] Starting for patient ${oneLine(patientId)}`);
     const response = await callGemini(
       'You are a clinical memory curator. Return only a JSON array.',
       [{
