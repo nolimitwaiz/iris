@@ -16,10 +16,11 @@ router.post('/api/tts', async (req, res) => {
 
   try {
     const ttsRes = await fetch(
-      `https://texttospeech.googleapis.com/v1/text:synthesize?key=${apiKey}`,
+      'https://texttospeech.googleapis.com/v1/text:synthesize',
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        // The key goes in a header, not the URL, so it stays out of proxy and server logs.
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify({
           input: { text },
           voice: {

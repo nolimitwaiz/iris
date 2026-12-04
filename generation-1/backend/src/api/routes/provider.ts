@@ -4,6 +4,7 @@ import { db } from '../../db/supabase.js';
 import { callGemini } from '../../llm/client.js';
 import { irisAgentLoop } from '../../agent/loop.js';
 import { deactivateSafeMode, getSafeModeStatus } from '../../sentry/safe-mode.js';
+import { oneLine } from '../../utils/logger.js';
 
 const router = Router();
 
@@ -155,7 +156,7 @@ router.post('/api/provider/sentry/:id/review', rbac(['provider']), async (req: A
             intent: hold.sentry_evaluation?.intent || 'unknown',
             sentry_hold_id: hold.id,
           });
-          console.log(`[RL CORRECTION] Stored provider correction for patient ${patientId}`);
+          console.log(`[RL CORRECTION] Stored provider correction for patient ${oneLine(patientId)}`);
         }
       }
     }

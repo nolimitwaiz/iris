@@ -21,6 +21,13 @@ import { getProviderToolDeclarations, providerToolRegistry } from '../tools/prov
 import { db } from '../db/supabase.js';
 import type { AgentConfig, AgentResponse, Flag } from './types.js';
 
+/**
+ * The location tag the client appends, e.g. "[user_location: 39.29,-76.61]". The inner length
+ * is capped: an open-ended pattern makes each unclosed "[user_location:" scan to the end of the
+ * message, so a message made of them costs time quadratic in its length.
+ */
+const LOCATION_TAG = /\[user_location:[^\]]{0,64}\]/;
+
 // ═══ THINK TAG PARSER ═══
 function parseThinkResponse(rawText: string): { thinking: string | null; response: string } {
   // Try closed tags first
@@ -62,7 +69,7 @@ async function handleProviderSearch(
 ): Promise<AgentResponse & { flags: Flag[]; metricsCaptured: Record<string, unknown> }> {
   // Extract location from message
   const locMatch = userMessage.match(/\[user_location:\s*([\d.-]+),([\d.-]+)\]/);
-  const cleanMessage = userMessage.replace(/\[user_location:.*?\]/, '').trim();
+  const cleanMessage = userMessage.replace(LOCATION_TAG, '').trim();
 
   // Determine specialty from message
   let specialty = 'cardiology'; // default
@@ -168,7 +175,7 @@ async function handleDirectTool(
   userMessage: string,
   patientId: string,
 ): Promise<AgentResponse & { flags: Flag[]; metricsCaptured: Record<string, unknown> }> {
-  const cleanMessage = userMessage.replace(/\[user_location:.*?\]/, '').trim();
+  const cleanMessage = userMessage.replace(LOCATION_TAG, '').trim();
   const context = await buildLightContext(patientId, cleanMessage);
   const tool = toolRegistry.get(toolName);
   if (!tool) throw new Error(`Tool ${toolName} not found`);
@@ -294,7 +301,7 @@ export async function irisAgentLoop(
     isClinical,
     forcedTools: classification.forcedTools,
   });
-  const cleanMessage = userMessage.replace(/\[user_location:.*?\]/, '').trim();
+  const cleanMessage = userMessage.replace(LOCATION_TAG, '').trim();
   const TIMEOUT_MS = 10_000;
   /**
    * Budget for the model, not for the whole turn. Forced tools run before the first LLM

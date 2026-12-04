@@ -1,5 +1,6 @@
 import type { Flag } from './types.js';
 import { escalateToProvider } from '../tools/escalate.js';
+import { oneLine } from '../utils/logger.js';
 
 // Tools that genuinely put a message in front of the care team.
 const NOTIFYING_TOOLS = ['escalate_to_provider', 'relay_to_provider'];
@@ -58,7 +59,7 @@ export async function reconcileProviderNotification(args: {
   if (!claimsProviderNotification(responseText)) return [];
 
   const urgency = urgencyFrom(flags);
-  console.warn(`[RECONCILE] Response claimed provider notification without escalating. Creating ${urgency} escalation for ${patientId}.`);
+  console.warn(`[RECONCILE] Response claimed provider notification without escalating. Creating ${urgency} escalation for ${oneLine(patientId)}.`);
 
   try {
     const result = await escalateToProvider({

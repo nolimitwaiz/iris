@@ -42,8 +42,9 @@ function json(text: string): any {
 
 export function gemini(key: string, model = 'gemini-2.5-flash'): LanguageModel {
   const call = (system: string, user: string, asJson: boolean) => withTimeout(async signal => {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
-      method: 'POST', signal, headers: { 'content-type': 'application/json' },
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      // The key goes in a header, not the URL, so it stays out of proxy and server logs.
+      method: 'POST', signal, headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: system }] },
         contents: [{ role: 'user', parts: [{ text: user }] }],

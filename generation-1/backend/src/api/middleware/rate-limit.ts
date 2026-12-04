@@ -86,3 +86,11 @@ export const credentialLimit = (scope: string) =>
 /** Account creation. Looser, but not free — this endpoint writes rows. */
 export const signupLimit = () =>
   rateLimit('signup', { max: 5, windowMs: 60 * 60_000, lockoutMs: 60 * 60_000 });
+
+/**
+ * Every API route, per caller. Generous: the app polls every 30 seconds and a page load makes
+ * a handful of calls, so only a script hammering the API reaches it. The credential limits
+ * above still apply on top of this one.
+ */
+export const apiLimit = () =>
+  rateLimit('api', { max: 300, windowMs: 60_000, lockoutMs: 60_000 });

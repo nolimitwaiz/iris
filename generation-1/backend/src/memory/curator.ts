@@ -2,6 +2,7 @@ import { callGemini } from '../llm/client.js';
 import { createOrEvolveMemory } from './clinical-memory.js';
 import { checkMedInteractions } from '../tools/check-med-interactions.js';
 import { db } from '../db/supabase.js';
+import { oneLine } from '../utils/logger.js';
 
 export async function curateInteraction(
   patientId: string,
@@ -15,7 +16,8 @@ export async function curateInteraction(
   }
 
   try {
-    console.log(`[CURATOR] Starting for patient ${patientId}: "${patientMessage.substring(0, 50)}..."`);
+    // The message itself stays out of the log: it is health information.
+    console.log(`[CURATOR] Starting for patient ${oneLine(patientId)} (${patientMessage.length} characters)`);
     const response = await callGemini(
       'You are a clinical memory curator. Return only a JSON array.',
       [{
@@ -61,9 +63,9 @@ Return a JSON array (empty [] if nothing worth saving):
     }
 
     if (memories.length > 0) {
-      console.log(`[CURATOR] Extracted ${memories.length} memories for patient ${patientId}`);
+      console.log(`[CURATOR] Extracted ${memories.length} memories for patient ${oneLine(patientId)}`);
     } else {
-      console.log(`[CURATOR] No memories extracted from: "${patientMessage.substring(0, 40)}..."`);
+      console.log(`[CURATOR] No memories extracted for patient ${oneLine(patientId)}`);
     }
 
     // ═══ MEDICATION CONFLICT WATCHDOG ═══

@@ -10,10 +10,12 @@ import ttsRoutes from './routes/tts.js';
 import timelineRoutes from './routes/timeline.js';
 import { startProactiveEngine } from '../proactive/scheduler.js';
 import { warnIfUnauthenticated } from './middleware/auth.js';
+import { apiLimit } from './middleware/rate-limit.js';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use('/api', apiLimit());
 
 app.use(chatRoutes);
 app.use(healthRoutes);
