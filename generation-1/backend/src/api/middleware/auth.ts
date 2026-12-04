@@ -23,6 +23,11 @@ import { createClient } from '@supabase/supabase-js';
 export type UserRole = 'patient' | 'provider';
 
 export interface AuthedRequest extends Request {
+  /**
+   * Express 5 types a route parameter as `string | string[]`, because a repeated wildcard
+   * segment yields an array. No route here declares one, so every parameter is one string.
+   */
+  params: Record<string, string>;
   auth?: {
     userId: string;
     role: UserRole;

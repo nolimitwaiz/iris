@@ -25,6 +25,10 @@ updates:
     labels:
       - "dependencies"
       - "frontend"
+    ignore:
+      # typescript-eslint, which eslint-config-next depends on, does not support TypeScript 7 yet.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
